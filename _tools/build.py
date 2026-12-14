@@ -20,3 +20,13 @@ ver = hashlib.md5(open(os.path.join(out, 'comments.js'), 'rb').read()).hexdigest
 open(os.path.join(out, 'index.html'), 'w').write(
     f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n{title}\n{fix(helmet)}\n<style id="pf-scale">body > :not([id^="pfc-"]):not(.pfc-pop){zoom:.8}</style>\n</head>\n<body>\n{fix(body)}\n<script>window.PFC_API="https://script.google.com/macros/s/AKfycbyQ06l4YIH_-Jl6RyuPqZngkhguKNeQVLRCsvALCMFCiFzRrBTey3BtrYDBbGGF1bge_Q/exec"</script>\n<script src="comments.js?v={ver}" defer></script>\n</body>\n</html>\n')
 print(len(names), 'images')
+
+# China-friendly post-processing: self-host Google Fonts, shrink images, lazy-load images after the first two.
+here = os.path.dirname(os.path.abspath(__file__))
+subprocess.run([sys.executable, os.path.join(here, 'selfhost_fonts.py'), out], check=True)
+subprocess.run([sys.executable, os.path.join(here, 'compress_images.py'), out], check=True)
+_p = os.path.join(out, 'index.html'); _s = open(_p).read(); _i = [0]
+def _lazy(m):
+    _i[0] += 1; t = m.group(0)
+    return t if _i[0] <= 2 or 'loading=' in t else t.replace('<img', '<img loading="lazy" decoding="async"', 1)
+open(_p, 'w').write(re.sub(r'<img\b[^>]*>', _lazy, _s))

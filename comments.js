@@ -68,7 +68,8 @@
   function hideCall() { if (call.parentNode) call.remove(); }
   call.querySelector('.x').onclick = hideCall;
   call.querySelector('.go').onclick = function () { hideCall(); closePop(); setMode(true); };
-  setTimeout(function () { if (!on) document.body.appendChild(call); }, 1200);
+  ui.style.display = 'none';            // shown only once the comment server answers (it is unreachable in some countries)
+  function ready() { if (ui.style.display !== 'none') return; ui.style.display = ''; setTimeout(function () { if (!on) document.body.appendChild(call); }, 600); }
   showBtn.onclick = function () { pinsVisible = !pinsVisible; layer.style.display = pinsVisible ? '' : 'none'; showBtn.textContent = pinsVisible ? 'Ẩn ghim' : 'Hiện ghim'; };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePop(); setMode(false); } });
 
@@ -247,7 +248,9 @@
   }
   function load() {
     if (!API) return;
-    fetch(API).then(function (r) { return r.json(); }).then(function (d) { parse(d.items); }).catch(function () {});
+    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    fetch(API, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); })
+      .then(function (d) { clearTimeout(t); ready(); parse(d.items); }).catch(function () { clearTimeout(t); });
   }
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 150); });
   addEventListener('load', function () { setTimeout(render, 300); });
