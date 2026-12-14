@@ -9,6 +9,13 @@ Website: https://nguyentiendung010804.github.io/portfolio/ — repo này, GitHub
 - Tool artifact chỉ đọc được `Main.dc.html` từ tài khoản sở hữu artifact. Nếu chuyển tài khoản, người dùng
   tạo bản sao artifact trong tài khoản mới, rồi sửa origin/slug trong `_tools/build.py`.
 
+## Bản sao nguồn (để chuyển sang tài khoản Claude mới)
+- `_source/Main.dc.html`: file thiết kế Claude Design mới nhất (lưu ngày 15/12/2026).
+- `_source/blobs/<id>`: ảnh gốc độ phân giải đầy đủ; trong Main.dc.html chúng được gọi là `/_blob/<id>`.
+- Dựng lại artifact ở tài khoản mới: tạo artifact từ type Design, upload từng ảnh trong `_source/blobs/`
+  làm asset (upload_asset), thay `/_blob/<id>` cũ bằng URL asset mới, rồi đặt nội dung vào `project/Main.dc.html`.
+  Sau đó sửa origin trong `_tools/build.py` sang artifact mới.
+
 ## Cập nhật web từ artifact ("cập nhật web")
 1. Đọc `project/Main.dc.html` của artifact (read_file), lưu ra file, bỏ thẻ bọc untrusted-document.
 2. `python3 _tools/build.py Main.dc.html .` — tự tải ảnh, dựng `index.html`, gắn chế độ góp ý,
