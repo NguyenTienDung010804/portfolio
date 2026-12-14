@@ -23,7 +23,7 @@ Website: https://nguyentiendung010804.github.io/portfolio/ — repo này, GitHub
    (kiểm tra vẫn còn trong index.html sau khi build; nếu mất thì chèn lại trước `</head>`).
 3. Kiểm tra bằng Playwright (không có ảnh lỗi), commit, push. Pages cập nhật sau ~1 phút.
 
-## Góp ý của mentor (comment mode)
+## Góp ý của mentor (ĐÃ GỠ khỏi web ngày 15/12/2026 theo yêu cầu; `_tools/strip.py` gỡ cả ô [QR]. Thông tin dưới đây chỉ để tham khảo nếu muốn bật lại)
 - `comments.js` + Google Apps Script web app (code: `_tools/Code.gs`), lưu vào Google Sheet
   "Portfolio – Góp ý của mentor" (Google Drive của chủ website), tab đầu tiên. Tab "Lưu trữ 08-11" = góp ý cũ.
 - URL web app nằm trong `index.html` và `_tools/build.py` (`window.PFC_API`). Sửa script: mở dự án Apps Script,

@@ -30,3 +30,6 @@ def _lazy(m):
     _i[0] += 1; t = m.group(0)
     return t if _i[0] <= 2 or 'loading=' in t else t.replace('<img', '<img loading="lazy" decoding="async"', 1)
 open(_p, 'w').write(re.sub(r'<img\b[^>]*>', _lazy, _s))
+
+# Owner asked (15/12/2026) to remove the QR placeholders and the comment mode from the site.
+subprocess.run([sys.executable, os.path.join(here, 'strip.py'), out], check=True)
