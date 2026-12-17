@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nguyen Tien Dung · Portfolio &amp; TrustLedger</title>
 <meta name="description" content="Nguyen Tien Dung: from auditing trust to designing trust. Portfolio and TrustLedger start-up pitch.">
+<link rel="preload" as="image" href="img/w/8e1c104c3f6b85798019fdce1eda4779.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--ink:#1D1530;--p:#3E1A75;--p2:#6A2FB8;--bg:#FAF7F2;--mut:#6B6280;--line:rgba(62,26,117,.12)}
@@ -148,6 +149,69 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
  .card .t{left:22px;right:22px;bottom:22px}
  .hz .head{flex-direction:column;align-items:flex-start;gap:6px}
 }
+
+/* pitch map */
+.map{position:fixed;left:26px;top:50%;transform:translate(-30px,-50%);z-index:40;display:flex;flex-direction:column;gap:22px;opacity:0;pointer-events:none;transition:.45s}
+.map.show{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+.map:before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:var(--line)}
+.map .fill{position:absolute;left:17px;top:18px;width:2px;height:0;background:var(--p2);transition:height .4s}
+.map a{position:relative;z-index:1;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--mut)}
+.map i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid #D6CCEA;font:600 14px 'Geist Mono',monospace;transition:.3s}
+.map span{font-family:'Newsreader',serif;font-size:19px;transition:.3s;background:rgba(250,247,242,.85);padding:2px 10px;border-radius:99px}
+.map a.done i{background:var(--p2);border-color:var(--p2);color:#fff}
+.map a.on i{background:var(--p);border-color:var(--p);color:#fff;transform:scale(1.25);box-shadow:0 0 0 6px rgba(106,47,184,.18)}
+.map a.on span{color:var(--p);font-size:26px;font-weight:500}
+.map.ondark a span{background:rgba(23,12,46,.7);color:#B9AED3}.map.ondark a.on span{color:#fff}
+.st{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:110px 0 90px}
+.st .wrap{padding-left:max(28px,240px)}
+.step{display:inline-flex;align-items:center;gap:12px;font:600 15px 'Geist Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--p2);background:#fff;border:1px solid var(--line);padding:8px 18px 8px 8px;border-radius:99px}
+.step em{font-style:normal;background:var(--p2);color:#fff;padding:4px 12px;border-radius:99px;font-size:12px}
+.dark .step{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#D9C8FA}
+.st h2{font-size:clamp(40px,5.6vw,76px);margin-top:22px}
+.hl2{background:linear-gradient(90deg,#6A2FB8,#B04BD6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .hl2{background:linear-gradient(90deg,#C9A8FF,#F0A6E8);-webkit-background-clip:text;background-clip:text}
+.next{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-family:'Newsreader',serif;font-size:20px;color:var(--p2);animation:bob 2s infinite}
+.dark .next{color:#C9A8FF}
+@keyframes bob{50%{margin-bottom:-8px}}
+.nums{display:flex;gap:46px;margin-top:20px}
+.nums b{display:block;font-family:'Newsreader',serif;font-size:clamp(64px,8vw,120px);line-height:1;color:var(--p);font-weight:500}
+.nums small{font-size:17px;color:var(--mut)}
+.dots{aspect-ratio:1;border-radius:28px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
+.dots span{position:absolute;inset:18px;background-image:radial-gradient(circle,#6A2FB8 2.6px,transparent 3px);background-size:18px 18px;opacity:.85;-webkit-mask:linear-gradient(90deg,#000 30%,rgba(0,0,0,.15) 30.5%);mask:linear-gradient(90deg,#000 30%,rgba(0,0,0,.15) 30.5%)}
+.dots.in span{animation:dotin 2s ease-out}
+@keyframes dotin{from{-webkit-mask-position:-400px;mask-position:-400px;opacity:0}}
+.dots:after{content:"each dot = thousands of shops · filled = 30% of GDP";position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--mut);background:#fff;padding:6px}
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.seen div{border-radius:18px;padding:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.seen b{display:block;color:#fff;font-family:'Newsreader',serif;font-size:24px;font-weight:500}
+.seen span{font-size:15px;color:#CFC6E4}
+.stack{position:relative;height:520px}
+.stack .ph{position:absolute;width:78%;height:72%;top:0;left:0;transform:rotate(-3deg)}
+.stack .s2{top:auto;bottom:0;left:auto;right:0;transform:rotate(3deg);border:6px solid #170C2E}
+.scatter{position:relative;height:340px;margin:34px 0 10px;border-radius:28px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.chip{position:absolute;background:#F3EEFC;border:1px solid var(--line);padding:10px 18px;border-radius:99px;font-size:16px;color:var(--p);white-space:nowrap;animation:float 5s ease-in-out infinite}
+.c1{left:6%;top:14%}.c2{left:24%;top:62%;animation-delay:-1s}.c3{left:8%;top:76%;animation-delay:-2s}.c4{left:30%;top:24%;animation-delay:-3s}.c5{left:4%;top:44%;animation-delay:-1.5s}.c6{left:40%;top:46%;animation-delay:-2.5s}
+@keyframes float{50%{transform:translate(8px,-10px)}}
+.scatter .q{position:absolute;left:60%;top:50%;transform:translate(-50%,-50%);font:500 80px 'Newsreader',serif;color:#c0392b;opacity:.75}
+.scatter .lender{position:absolute;right:6%;top:50%;transform:translateY(-50%);background:var(--p);color:#fff;padding:22px 30px;border-radius:20px;font-size:20px}
+.scatter:before{content:"";position:absolute;left:52%;right:22%;top:50%;border-top:2px dashed #c0392b;opacity:.5}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tools div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;position:relative}
+.tools div:after{content:"✕";position:absolute;right:18px;top:16px;color:#c0392b}
+.tools b{display:block;color:var(--p);font-family:'Newsreader',serif;font-size:21px;font-weight:500}
+.tools span{font-size:14.5px;color:var(--mut)}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;position:relative}
+.pipe:before{content:"";position:absolute;left:8%;right:8%;top:48px;height:3px;background:linear-gradient(90deg,#D6CCEA,#6A2FB8)}
+.pipe div{position:relative;text-align:center;background:#fff;border-radius:22px;padding:24px 14px;border:1px solid var(--line)}
+.pipe i{font-style:normal;width:52px;height:52px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:#F3EEFC;color:var(--p2);font-size:22px;font-weight:600}
+.pipe .pp{background:var(--p);color:#fff}.pipe .pp i{background:#5CB82E;color:#fff;font-family:'Newsreader',serif;font-size:30px}
+.pipe b{display:block;font-family:'Newsreader',serif;font-size:26px;font-weight:500;color:var(--p)}.pipe .pp b{color:#fff}
+.pipe span{font-size:15px;color:var(--mut)}.pipe .pp span{color:#E4DDF2}
+@media (max-width:1100px){.st .wrap{padding-left:28px}.map{left:auto;right:0;top:62px;bottom:auto;transform:translateY(-20px);flex-direction:row;gap:0;width:100%;justify-content:space-around;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);padding:8px 6px;box-shadow:0 1px 0 var(--line)}
+ .map.show{transform:none}.map:before,.map .fill{display:none}
+ .map a{flex-direction:column;gap:4px}.map i{width:28px;height:28px;font-size:12px}.map span{font-size:11.5px;padding:0;background:none!important}.map a.on span{font-size:13px}.map a.on i{transform:scale(1.15)}
+ .map.ondark{background:rgba(23,12,46,.94)}}
+@media (max-width:860px){.st{min-height:auto;padding:130px 0 80px}.nums{gap:28px}.dots{max-width:360px}.stack{height:360px}.seen,.tools,.pipe{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}.pipe:before{display:none}.scatter{height:300px}.chip{font-size:13px;padding:7px 12px}.scatter .lender{padding:14px 16px;font-size:15px}.scatter .q{font-size:56px}.st h2{font-size:clamp(34px,9vw,48px)}.next{display:none}.dots{aspect-ratio:auto;height:220px}.scatter .lender{top:auto;bottom:16px;right:50%;transform:translateX(50%)}.scatter .q{left:50%;top:62%}.scatter:before{display:none}.c2{left:46%;top:40%}.c6{left:52%;top:8%}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}header>img{animation:none}}
 </style>
 </head>
@@ -155,7 +219,7 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
 <nav id="nav"><b>Dung · 阮进勇</b><div><a href="#context">Pitch</a><a href="#prototype">Prototype</a><a href="#about">About</a><a href="#journey">Journey</a><a class="cta" href="https://trustledger-app.vercel.app/" target="_blank" rel="noopener">Try TrustLedger ↗</a></div></nav>
 
 <header>
- <img src="img/8e1c104c3f6b85798019fdce1eda4779.jpg" alt="Watercolor of the Tsinghua gate under a blue sky">
+ <img src="img/w/8e1c104c3f6b85798019fdce1eda4779.webp" alt="Watercolor of the Tsinghua gate under a blue sky">
  <div class="hero wrap">
   <h1>Portfolio</h1>
   <div class="nm">Nguyen Tien Dung<span>阮进勇</span></div>
@@ -165,72 +229,90 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
  <div class="cue">Scroll to see the journey<i></i></div>
 </header>
 
-<!-- 01 CONTEXT -->
-<section id="context">
- <div class="wrap">
-  <div class="chap rv"><span class="n">01</span><span class="mono">Context</span></div>
-  <h2 class="rv">Vietnam runs on household businesses.</h2>
-  <p class="lead rv d1">Street-side cafés, grocery stalls, small workshops. They are the backbone of the economy, yet their records are scattered across bank accounts, e-invoices, POS systems, online shops and paper notebooks.</p>
-  <div class="stats">
-   <div class="stat rv"><b data-count="5.3" data-dec="1">0</b><span>million household businesses</span></div>
-   <div class="stat rv d1"><b data-count="30" data-suf="%">0</b><span>of Vietnam's GDP</span></div>
-   <div class="stat rv d2"><b>1</b><span>question every lender asks: “Can I trust these numbers?”</span></div>
-  </div>
-  <p class="src">Source: GSO, 2026.</p>
- </div>
-</section>
+<!-- PITCH MAP -->
+<div id="pitch">
+<aside class="map" id="map" aria-label="Pitch map">
+ <a href="#context" data-s="context"><i>1</i><span>Context</span></a>
+ <a href="#problem" data-s="problem"><i>2</i><span>Problem</span></a>
+ <a href="#gap" data-s="gap"><i>3</i><span>Gap</span></a>
+ <a href="#solution" data-s="solution"><i>4</i><span>Solution</span></a>
+ <a href="#prototype" data-s="prototype"><i>5</i><span>Prototype</span></a>
+ <a href="#next" data-s="next"><i>6</i><span>Next</span></a>
+ <b class="fill" id="mapfill"></b>
+</aside>
 
-<!-- 02 PROBLEM -->
-<section class="dark" id="problem">
+<section class="st" id="context">
  <div class="wrap g2">
   <div>
-   <div class="chap rv"><span class="n" style="color:#B89BF0;border-color:#B89BF0">02</span><span class="mono">The problem, seen first-hand</span></div>
-   <h2 class="rv">A real track record, but no record a lender can trust.</h2>
-   <p class="quote rv d1">“When they ask for a loan, they have nothing to show the bank that they are reliable.”</p>
-   <div class="ev">
-    <div class="rv d1"><b>At Kiva</b>As an interpreter for international microlending experts, I saw the barriers underserved households face in accessing capital.</div>
-    <div class="rv d2"><b>At MB Bank</b>Interviewing shop owners at MB Innovation Lab, I met the same barrier: consistent sales, recorded in notebooks no lender could rely on.</div>
+   <div class="step rv"><em>Step 1</em> Context</div>
+   <h2 class="rv">Vietnam runs on <span class="hl2">household businesses.</span></h2>
+   <div class="nums">
+    <div class="rv"><b data-count="5.3" data-dec="1">0</b><small>million businesses</small></div>
+    <div class="rv d1"><b data-count="30" data-suf="%">0</b><small>of GDP</small></div>
+   </div>
+   <p class="src rv">Source: GSO, 2026</p>
+  </div>
+  <div class="dots rv d1" aria-hidden="true"><span></span></div>
+ </div>
+ <div class="next rv">So what's the problem? ↓</div>
+</section>
+
+<section class="st dark" id="problem">
+ <div class="wrap g2">
+  <div>
+   <div class="step rv"><em>Step 2</em> Problem</div>
+   <h2 class="rv">Real sales. <span class="hl2">No proof a bank trusts.</span></h2>
+   <div class="seen">
+    <div class="rv"><b>Kiva</b><span>Households shut out of capital</span></div>
+    <div class="rv d1"><b>MB Bank</b><span>Shop owners still on paper notebooks</span></div>
    </div>
   </div>
-  <div class="ph rv d2"><img loading="lazy" src="img/def1800ba037fbc2cad6ea9d5b42e47c.jpg" alt="Baothanhhoa.vn article featuring the Kiva visit"></div>
- </div>
-</section>
-
-<!-- 03 GAP -->
-<section id="gap">
- <div class="wrap">
-  <div class="chap rv"><span class="n">03</span><span class="mono">The gap</span></div>
-  <h2 class="rv">Many tools touch these businesses. None closes the loop.</h2>
-  <div class="gap">
-   <div class="rv"><b>Bank &amp; fintech loans</b>Only see accounts at their own bank.</div>
-   <div class="rv d1"><b>Applying today</b>Means uploading statements to each lender, month after month.</div>
-   <div class="rv d2"><b>Sales &amp; accounting apps</b>MISA, KiotViet, Sapo run the shop. They are not built to prove it is reliable to a lender.</div>
-  </div>
-  <p class="big rv">The data exists. <em class="hl">No one can trust it in its current form.</em></p>
- </div>
-</section>
-
-<!-- 04 SOLUTION -->
-<section style="padding-top:0" id="solution">
- <div class="wrap">
-  <div class="chap rv"><span class="n">04</span><span class="mono">The solution</span></div>
-  <h2 class="rv">TrustLedger: a credit passport for every household business.</h2>
-  <p class="lead rv d1">One record that the owner keeps, with every source rated for trust, shareable with any lender they choose.</p>
-  <div class="flow">
-   <div class="rv"><b>Collect</b><span>Aggregate and standardise e-wallets, bank accounts and e-invoices.</span></div>
-   <div class="rv d1"><b>Classify</b><span>Categorise and verify every transaction, rated by reliability.</span></div>
-   <div class="rv d2"><b>Record</b><span>Generate clean accounting records, no bookkeeper needed.</span></div>
-   <div class="rv d3"><b>Verify</b><span>Issue a credit passport with source-level trust ratings.</span></div>
+  <div class="stack rv d1">
+   <div class="ph"><img loading="lazy" src="img/w/def1800ba037fbc2cad6ea9d5b42e47c.webp" alt="Kiva visit featured in Baothanhhoa.vn"></div>
+   <div class="ph s2"><img loading="lazy" src="img/w/aac633ca1725489ba2961f38b057573a.webp" alt="At MB Innovation Lab"></div>
   </div>
  </div>
+ <div class="next rv">Why hasn't anyone fixed it? ↓</div>
+</section>
+
+<section class="st" id="gap">
+ <div class="wrap">
+  <div class="step rv"><em>Step 3</em> Gap</div>
+  <h2 class="rv">The data exists. <span class="hl2">It's just scattered.</span></h2>
+  <div class="scatter rv">
+   <div class="chip c1">🏦 Bank A</div><div class="chip c2">📱 E-wallet</div><div class="chip c3">🧾 E-invoices</div><div class="chip c4">🛒 Online shop</div><div class="chip c5">📒 Notebook</div><div class="chip c6">💳 POS</div>
+   <div class="q">?</div>
+   <div class="lender">🏛 Lender</div>
+  </div>
+  <div class="tools">
+   <div class="rv"><b>Bank loans</b><span>see one bank only</span></div>
+   <div class="rv d1"><b>Applications</b><span>re-upload every month</span></div>
+   <div class="rv d2"><b>MISA · KiotViet</b><span>run the shop, prove nothing</span></div>
+  </div>
+ </div>
+ <div class="next rv">Here's the fix ↓</div>
+</section>
+
+<section class="st" id="solution" style="background:#F3EEFC">
+ <div class="wrap">
+  <div class="step rv"><em>Step 4</em> Solution</div>
+  <h2 class="rv"><span class="hl2">TrustLedger:</span> one credit passport, owned by the shop.</h2>
+  <div class="pipe">
+   <div class="rv"><i>⇢</i><b>Collect</b><span>every source</span></div>
+   <div class="rv d1"><i>✓</i><b>Verify</b><span>rate each for trust</span></div>
+   <div class="rv d2"><i>▤</i><b>Record</b><span>auto bookkeeping</span></div>
+   <div class="rv d3 pp"><i>B</i><b>Passport</b><span>share with any bank</span></div>
+  </div>
+ </div>
+ <div class="next rv">And it already works ↓</div>
 </section>
 
 <!-- 05 PROTOTYPE -->
-<section class="proto" id="prototype">
+<section class="st proto" id="prototype">
  <div class="wrap">
-  <div class="chap rv"><span class="n">05</span><span class="mono">First prototype · live</span></div>
+  <div class="step rv"><em>Step 5</em> Prototype</div>
   <h2 class="rv">From idea to a working prototype.</h2>
-  <p class="lead rv d1">I built the first version of TrustLedger myself. It is live, bilingual, and you can explore it with a demo account.</p>
+  <p class="lead rv d1">Live, bilingual, built by me. Tap through it.</p>
   <div class="tabs rv" id="tabs">
    <button class="on" data-i="0">Landing</button><button data-i="1">Owner overview</button><button data-i="2">Credit passport</button><button data-i="3">Data trust</button><button data-i="4">Cash-flow forecast</button><button data-i="5">Upload evidence</button>
   </div>
@@ -254,19 +336,21 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
    <a class="btn ghost" href="https://trustledger-app.vercel.app/login#demo" target="_blank" rel="noopener">Open a demo account</a>
   </div>
 
-  <div style="margin-top:110px">
-   <div class="chap rv"><span class="n">06</span><span class="mono">What comes next</span></div>
-   <h2 class="rv">I want to learn at IID to build many more solutions like this.</h2>
-   <p class="lead rv d1">TrustLedger came from combining audit, banking and technology. IID is where I want to learn to do that on purpose, with design and AI, and with professors and peers who will question my assumptions.</p>
+  </div></section>
+<section class="st" id="next"><div class="wrap">
+  <div>
+   <div class="step rv"><em>Step 6</em> Next</div>
+   <h2 class="rv">At IID, I want to learn to build <span class="hl2">many more like this.</span></h2>
    <div class="road">
-    <div class="now rv"><span class="mono">Now</span><b>Working prototype</b><span>Credit passport, trust ratings and bank sharing, live on the web.</span></div>
-    <div class="rv d1"><span class="mono">At IID</span><b>Test with real users</b><span>Through IID's Innovative Practice Projects, with shop owners and loan officers in Shenzhen and Vietnam.</span></div>
-    <div class="rv d2"><span class="mono">Vision</span><b>Trust opens capital</b><span>Use technology to create trust, and through trust, open access to capital for the communities that need it most.</span></div>
+    <div class="now rv"><span class="mono">Now</span><b>Working prototype</b><span>Live on the web.</span></div>
+    <div class="rv d1"><span class="mono">At IID</span><b>Test with real users</b><span>With shop owners and loan officers in Shenzhen &amp; Vietnam.</span></div>
+    <div class="rv d2"><span class="mono">Vision</span><b>Trust opens capital</b><span>Technology that creates trust, and opens access to capital.</span></div>
    </div>
   </div>
  </div>
 </section>
 
+</div>
 <!-- ABOUT -->
 <section id="about">
  <div class="wrap">
@@ -295,15 +379,15 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
    <span class="hint">Keep scrolling · swipe on mobile →</span>
   </div>
   <div class="track" id="track">
-   <article class="card"><img loading="lazy" src="img/7075a6e4340364e6bc3c597a17509813.jpg" alt="TÍNH collection"><div class="t"><span class="yr">2022 – 2023 · Co-founder</span><h3>ALLY, upcycled fashion</h3><p>Led 14 people, launched 3 collections and reached 60K+ views, but few sales. It taught me to start from what users need, not what I believe in.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/892aeaa41bd7e12bbae2cc27d21cbf19.jpg" alt="The Hanoi Run Club"><div class="t"><span class="yr">Co-founder</span><h3>The Hanoi Run Club</h3><p>A run club for young people, now one of Hanoi's largest with 4,300+ followers and collabs with HOKA, Huawei, On and Puma. Build the community first.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/a4718065da468dcbb87eb4a366123318.jpg" alt="Receiving First Prize at NEU"><div class="t"><span class="yr">2024 · Research</span><h3>First Prize, NEU · ICFAA 2024</h3><p>A systematic review of how IFRS compliance affects the risk of Vietnamese banks. When members left halfway, we reorganised and finished.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/aac633ca1725489ba2961f38b057573a.jpg" alt="At MB Innovation Lab"><div class="t"><span class="yr">2024 – 2025 · MB Bank</span><h3>Innovation Lab, Debt Ledger</h3><p>Interviewed shop owners, designed QR debt collection and clear payment states, and built an n8n + LLM feedback workflow on my own initiative.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/80b6fee87ceebbe5a4966efaa4dc99cf.jpg" alt="Receiving Second Prize at NEU"><div class="t"><span class="yr">2025 · Research</span><h3>Second Prize, NEU · Eureka semifinal</h3><p>How AI recommendation algorithms drive Gen Z to quit short-video apps. The start of my interest in trustworthy AI.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/9771e94f5cb17b1c86ad2fcae82bccb6.jpg" alt="Receiving the EY scholarship"><div class="t"><span class="yr">Feb 2025 · Scholarship</span><h3>EY · ACCA · NEU Pathway</h3><p>Named one of the “Future Leaders” of the Pathway to Strategic Business Leaders 2025 programme.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/f00588c7d34f2416c1236f67098c995c.jpg" alt="With the EY Vietnam team"><div class="t"><span class="yr">2025 – now · EY Vietnam</span><h3>Technology Audit Associate</h3><p>12 major clients. Redesigned Excel workpapers to cut errors and proposed a usability feature endorsed by management.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/d589306e07b81a961d76d34af48c773d.jpg" alt="Outstanding Student of NEU"><div class="t"><span class="yr">Jan 2026</span><h3>Outstanding Student of NEU</h3><p>After a slow start balanced against several part-time jobs, I rebuilt how I study. Proof I can learn my way into a new field.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/a30a1abb8a1fed65cfb71dbcb308f56a.jpg" alt="NEU Concert key visual on stage"><div class="t"><span class="yr">Creative</span><h3>Photography &amp; illustration</h3><p>Photographer for Youth NEU Media and designer of the NEU Concert 2025 key visual and mascot.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/7075a6e4340364e6bc3c597a17509813.webp" alt="TÍNH collection"><div class="t"><span class="yr">2022 – 2023 · Co-founder</span><h3>ALLY, upcycled fashion</h3><p>Led 14 people, launched 3 collections and reached 60K+ views, but few sales. It taught me to start from what users need, not what I believe in.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp" alt="The Hanoi Run Club"><div class="t"><span class="yr">Co-founder</span><h3>The Hanoi Run Club</h3><p>A run club for young people, now one of Hanoi's largest with 4,300+ followers and collabs with HOKA, Huawei, On and Puma. Build the community first.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/a4718065da468dcbb87eb4a366123318.webp" alt="Receiving First Prize at NEU"><div class="t"><span class="yr">2024 · Research</span><h3>First Prize, NEU · ICFAA 2024</h3><p>A systematic review of how IFRS compliance affects the risk of Vietnamese banks. When members left halfway, we reorganised and finished.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/aac633ca1725489ba2961f38b057573a.webp" alt="At MB Innovation Lab"><div class="t"><span class="yr">2024 – 2025 · MB Bank</span><h3>Innovation Lab, Debt Ledger</h3><p>Interviewed shop owners, designed QR debt collection and clear payment states, and built an n8n + LLM feedback workflow on my own initiative.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp" alt="Receiving Second Prize at NEU"><div class="t"><span class="yr">2025 · Research</span><h3>Second Prize, NEU · Eureka semifinal</h3><p>How AI recommendation algorithms drive Gen Z to quit short-video apps. The start of my interest in trustworthy AI.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp" alt="Receiving the EY scholarship"><div class="t"><span class="yr">Feb 2025 · Scholarship</span><h3>EY · ACCA · NEU Pathway</h3><p>Named one of the “Future Leaders” of the Pathway to Strategic Business Leaders 2025 programme.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/f00588c7d34f2416c1236f67098c995c.webp" alt="With the EY Vietnam team"><div class="t"><span class="yr">2025 – now · EY Vietnam</span><h3>Technology Audit Associate</h3><p>12 major clients. Redesigned Excel workpapers to cut errors and proposed a usability feature endorsed by management.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/d589306e07b81a961d76d34af48c773d.webp" alt="Outstanding Student of NEU"><div class="t"><span class="yr">Jan 2026</span><h3>Outstanding Student of NEU</h3><p>After a slow start balanced against several part-time jobs, I rebuilt how I study. Proof I can learn my way into a new field.</p></div></article>
+   <article class="card"><img loading="lazy" src="img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp" alt="NEU Concert key visual on stage"><div class="t"><span class="yr">Creative</span><h3>Photography &amp; illustration</h3><p>Photographer for Youth NEU Media and designer of the NEU Concert 2025 key visual and mascot.</p></div></article>
    <article class="card end"><div><span class="mono" style="color:#D9C8FA">Next</span><h3 style="font-size:40px">Tsinghua SIGS · IID</h3><p style="color:#E4DDF2">To grow into a tech leader who identifies, redefines and solves real-world problems, starting with TrustLedger.</p></div></article>
   </div>
   <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
@@ -329,6 +413,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   const f=k=>{const p=Math.min(1,(k-t0)/1400),v=t*(1-Math.pow(1-p,3));n.textContent=v.toFixed(d)+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})
 }),{threshold:.15});
 document.querySelectorAll('.rv,.stat').forEach(el=>io.observe(el));
+
+// pitch map
+const map=document.getElementById('map'),pitch=document.getElementById('pitch'),links=[...map.querySelectorAll('a')],secs=links.map(a=>document.getElementById(a.dataset.s)),fill=document.getElementById('mapfill');
+const upd=()=>{const r=pitch.getBoundingClientRect();map.classList.toggle('show',r.top<innerHeight*.5&&r.bottom>innerHeight*.5);
+ let k=0;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.45)k=i});
+ links.forEach((a,i)=>{a.classList.toggle('on',i==k);a.classList.toggle('done',i<k)});
+ map.classList.toggle('ondark',secs[k].classList.contains('dark'));
+ const a0=links[0].offsetTop,ak=links[k].offsetTop;fill.style.height=(ak-a0)+'px'};
+addEventListener('scroll',upd,{passive:true});upd();
+document.querySelectorAll('.dots').forEach(d=>io.observe(d));
 // prototype tabs
 const caps=['The landing page: “Tidy books, easier loans.” Free for household businesses, bank-ready PDF in minutes.','The owner sees their grade, score, evidence score and suggested limit, plus ranked tips on how to raise it.','The credit passport: verifiable, bilingual PDF with a document ID, shareable with a bank and revocable any time.','Every data source is rated for trust, so lenders can see what backs each number.','Cash-flow forecast to show repayment capacity.','Owners upload bank statements, e-invoices or snap receipts. Stronger evidence earns a stronger passport.'];
 const imgs=[...document.querySelectorAll('#screens img')],bt=[...document.querySelectorAll('#tabs button')],cap=document.getElementById('cap');let cur=0,timer;
