@@ -12,8 +12,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8g094gCJ/4pZuCx8RsjlFm3+jBI51Z/R9AgVvDNyFag='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#3E1A75">
-<link rel="icon" type="image/png" href="img/logo.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/logo.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>@font-face{font-family:'Geist';font-weight:300 700;font-display:swap;src:url(fonts2/geist.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-weight:400 600;font-display:swap;src:url(fonts2/mono.woff2) format('woff2')}@font-face{font-family:'Newsreader';font-weight:300 700;font-display:swap;src:url(fonts2/news.woff2) format('woff2')}@font-face{font-family:'Pinyon Script';font-display:swap;src:url(fonts2/pinyon.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc0.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc1.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc2.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc3.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc4.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc5.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc6.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc7.woff2) format('woff2')}</style>
 <style>
@@ -114,7 +114,8 @@ section{padding:120px 0}
 .facts b{color:var(--p);font-weight:500}
 /* horizontal journey */
 .hz{position:relative;padding:0}
-.hz .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(96px,8vh)}
+#about{padding-bottom:40px}
 .hz .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
 .hz .track{display:flex;gap:26px;padding-left:max(28px,calc((100vw - 1180px)/2 + 28px));will-change:transform}
 .card{flex:0 0 min(78vw,760px);height:min(64vh,560px);border-radius:28px;overflow:hidden;position:relative;background:#222;color:#fff}
@@ -127,6 +128,8 @@ section{padding:120px 0}
 .card p{margin:0;color:#E4DDF2;font-size:15.5px;max-width:560px}
 .card.end{background:var(--p);display:flex;align-items:center;padding:48px;flex-basis:min(70vw,520px)}
 .card.end:after{display:none}
+.card.iid{background:linear-gradient(rgba(28,12,58,.62),rgba(28,12,58,.72)),url(img/iid-bg.jpg) center/cover;position:relative}
+.card.iid h3,.card.iid p,.card.iid span{text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .prog{height:3px;background:var(--line);border-radius:3px;margin-top:30px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--p2)}
 .hint{font-size:13px;color:var(--mut)}
@@ -242,8 +245,8 @@ nav .cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 @media (max-width:1100px){.map{left:10px;right:10px;width:auto;top:74px;border-radius:22px;padding:8px 4px}.map .bub{display:none}.map a{padding:2px}}
 @media (max-width:860px){nav{left:10px;right:10px;padding:8px 8px 8px 16px}.st{scroll-snap-align:start}html{scroll-snap-type:y proximity}}
 
-.gapviz{margin:30px 0 14px;border-radius:28px;padding:0;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,#3B1C74 0%,#170C2E 60%);box-shadow:0 40px 80px -40px rgba(23,12,46,.7),inset 0 1px 0 rgba(255,255,255,.12)}
-.gapviz img{width:100%;height:auto;display:block;border-radius:28px}
+.gapviz{margin:30px 0 14px;border-radius:28px;padding:26px;background:radial-gradient(120% 140% at 0% 0%,#3B1C74 0%,#170C2E 60%);box-shadow:0 40px 80px -40px rgba(23,12,46,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.gapviz svg{width:100%;height:auto;display:block}
 .gapviz .src rect{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.35)}
 .gapviz .lines path{animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-28}}
@@ -324,7 +327,29 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
   <div class="step rv"><em>Step 3</em> Gap</div>
   <h2 class="rv">Their data is <span class="hl2">scattered everywhere.</span></h2>
   <p class="lead rv d1">Sales sit in many apps and notebooks, so no bank can see the money going in and out.</p>
-  <div class="gapviz rv" aria-label="Scattered data sources cannot reach the lender"><picture><source srcset="img/gap.webp" type="image/webp"><img src="img/gap.jpg" alt="Shop data in cards, e-wallets, POS, notebooks, invoices and online shops cannot cross the gap to the bank" width="1456" height="757" loading="lazy" decoding="async"></picture></div>
+  <div class="gapviz rv" aria-label="Scattered data sources cannot reach the lender">
+<svg viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid meet">
+ <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#B89BF0"/><stop offset="1" stop-color="#6A2FB8"/></linearGradient>
+ <radialGradient id="gq"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient></defs>
+ <g class="lines" fill="none" stroke="url(#gl)" stroke-width="2.2" stroke-dasharray="6 8">
+  <path d="M190 50 C 380 50, 420 180, 560 180"/><path d="M150 115 C 360 115, 420 180, 560 180"/><path d="M190 180 L 560 180"/>
+  <path d="M150 245 C 360 245, 420 180, 560 180"/><path d="M190 310 C 380 310, 420 180, 560 180"/>
+ </g>
+ <g class="src" font-family="Geist, sans-serif" font-size="17" fill="#fff">
+  <g transform="translate(40,28)"><rect width="150" height="44" rx="22"/><text x="75" y="28" text-anchor="middle">Bank account</text></g>
+  <g transform="translate(10,93)"><rect width="140" height="44" rx="22"/><text x="70" y="28" text-anchor="middle">E-wallet</text></g>
+  <g transform="translate(40,158)"><rect width="150" height="44" rx="22"/><text x="75" y="28" text-anchor="middle">E-invoices</text></g>
+  <g transform="translate(10,223)"><rect width="140" height="44" rx="22"/><text x="70" y="28" text-anchor="middle">Online shop</text></g>
+  <g transform="translate(40,288)"><rect width="150" height="44" rx="22"/><text x="75" y="28" text-anchor="middle">Paper notebook</text></g>
+ </g>
+ <circle cx="600" cy="180" r="90" fill="url(#gq)" class="pulse"/>
+ <circle cx="600" cy="180" r="40" fill="#2A1450" stroke="#ff8a8a" stroke-width="2"/>
+ <text x="600" y="196" text-anchor="middle" font-family="Newsreader, serif" font-size="46" fill="#ff8a8a">?</text>
+ <path d="M640 180 H 700 M 722 168 l -12 24 M 735 180 H 800" stroke="#ff8a8a" stroke-width="3" stroke-dasharray="10 7" fill="none"/>
+ <g transform="translate(800,130)"><rect width="170" height="100" rx="22" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".35"/>
+ <text x="85" y="46" text-anchor="middle" font-family="Newsreader, serif" font-size="26" fill="#fff">Bank</text>
+ <text x="85" y="74" text-anchor="middle" font-family="Geist, sans-serif" font-size="14" fill="#CFC6E4">Can't verify cash flow</text></g>
+</svg></div>
   <p class="verdict rv"><b>The gap:</b> no single, trusted record that proves a shop's real cash flow to a bank.</p>
   <div class="tools">
    <div class="rv"><b>Banks</b><span>Only see their own account</span></div>
@@ -417,7 +442,6 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
  <div class="pin">
   <div class="wrap head">
    <div><span class="mono">My journey</span><h2 style="margin-bottom:0">How I got here.</h2></div>
-   <span class="hint">Keep scrolling · swipe on mobile →</span>
   </div>
   <div class="track" id="track">
    <article class="card"><img loading="lazy" decoding="async" src="img/w/7075a6e4340364e6bc3c597a17509813.webp" srcset="img/s/7075a6e4340364e6bc3c597a17509813.webp 720w, img/w/7075a6e4340364e6bc3c597a17509813.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="TÍNH collection"><div class="t"><span class="yr">2022 – 2023 · Co-founder</span><h3>ALLY, upcycled fashion</h3><p>Led 14 people, launched 3 collections and reached 60K+ views, but few sales. It taught me to start from what users need, not what I believe in.</p></div></article>
@@ -429,7 +453,7 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
    <article class="card"><img loading="lazy" decoding="async" src="img/w/f00588c7d34f2416c1236f67098c995c.webp" srcset="img/s/f00588c7d34f2416c1236f67098c995c.webp 720w, img/w/f00588c7d34f2416c1236f67098c995c.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="With the EY Vietnam team"><div class="t"><span class="yr">2025 – now · EY Vietnam</span><h3>Technology Audit Associate</h3><p>12 major clients. Redesigned Excel workpapers to cut errors and proposed a usability feature endorsed by management.</p></div></article>
    <article class="card"><img loading="lazy" decoding="async" src="img/w/d589306e07b81a961d76d34af48c773d.webp" srcset="img/s/d589306e07b81a961d76d34af48c773d.webp 720w, img/w/d589306e07b81a961d76d34af48c773d.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Outstanding Student of NEU"><div class="t"><span class="yr">Jan 2026</span><h3>Outstanding Student of NEU</h3><p>After a slow start balanced against several part-time jobs, I rebuilt how I study. Proof I can learn my way into a new field.</p></div></article>
    <article class="card"><img loading="lazy" decoding="async" src="img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp" srcset="img/s/a30a1abb8a1fed65cfb71dbcb308f56a.webp 720w, img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="NEU Concert key visual on stage"><div class="t"><span class="yr">Creative</span><h3>Photography &amp; illustration</h3><p>Photographer for Youth NEU Media and designer of the NEU Concert 2025 key visual and mascot.</p></div></article>
-   <article class="card end"><div><span class="mono" style="color:#D9C8FA">Next</span><h3 style="font-size:40px">Tsinghua SIGS · IID</h3><p style="color:#E4DDF2">To grow into a tech leader who identifies, redefines and solves real-world problems, starting with TrustLedger.</p></div></article>
+   <article class="card end iid"><div><span class="mono" style="color:#D9C8FA">Next</span><h3 style="font-size:40px">Tsinghua SIGS · IID</h3><p style="color:#E4DDF2">To grow into a tech leader who identifies, redefines and solves real-world problems, starting with TrustLedger.</p></div></article>
   </div>
   <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
  </div>
