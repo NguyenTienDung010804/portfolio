@@ -18,9 +18,9 @@ Website: https://nguyentiendung010804.github.io/portfolio/ — repo này, GitHub
 
 ## Cập nhật web từ artifact ("cập nhật web")
 1. Đọc `project/Main.dc.html` của artifact (read_file), lưu ra file, bỏ thẻ bọc untrusted-document.
-2. `python3 _tools/build.py Main.dc.html .` — tự tải ảnh, dựng `index.html`, gắn chế độ góp ý,
+2. `python3 _tools/build.py Main.dc.html .` — tự tải ảnh, dựng `index.html`, thêm giao diện điện thoại (`_tools/mobile.py`),
    tự host Google Fonts (`fonts/`), nén ảnh, lazy-load. Thu nhỏ trang 80% bằng style `#pf-scale`
-   (kiểm tra vẫn còn trong index.html sau khi build; nếu mất thì chèn lại trước `</head>`).
+   chỉ áp dụng cho màn hình > 760px; dưới 760px dùng style `#pf-mobile` (cả hai do `_tools/mobile.py` chèn).
 3. Kiểm tra bằng Playwright (không có ảnh lỗi), commit, push. Pages cập nhật sau ~1 phút.
 
 ## Góp ý của mentor (ĐÃ GỠ khỏi web ngày 15/12/2026 theo yêu cầu; `_tools/strip.py` gỡ cả ô [QR]. Thông tin dưới đây chỉ để tham khảo nếu muốn bật lại)

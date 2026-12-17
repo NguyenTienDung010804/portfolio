@@ -16,7 +16,8 @@ body = re.search(r'</helmet>(.*?)</x-dc>', t, re.S).group(1)
 title = re.search(r'<title>.*?</title>', t).group(0)
 fix = lambda s: re.sub(r'/_blob/([0-9a-f]+)', lambda m: 'img/' + names[m.group(1)], s)
 import hashlib
-ver = hashlib.md5(open(os.path.join(out, 'comments.js'), 'rb').read()).hexdigest()[:8]
+_cj = os.path.join(out, 'comments.js')  # comment mode was removed; strip.py drops the tag anyway
+ver = hashlib.md5(open(_cj, 'rb').read()).hexdigest()[:8] if os.path.exists(_cj) else '0'
 open(os.path.join(out, 'index.html'), 'w').write(
     f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n{title}\n{fix(helmet)}\n<style id="pf-scale">body > :not([id^="pfc-"]):not(.pfc-pop){zoom:.8}</style>\n</head>\n<body>\n{fix(body)}\n<script>window.PFC_API="https://script.google.com/macros/s/AKfycbyQ06l4YIH_-Jl6RyuPqZngkhguKNeQVLRCsvALCMFCiFzRrBTey3BtrYDBbGGF1bge_Q/exec"</script>\n<script src="comments.js?v={ver}" defer></script>\n</body>\n</html>\n')
 print(len(names), 'images')
@@ -33,3 +34,6 @@ open(_p, 'w').write(re.sub(r'<img\b[^>]*>', _lazy, _s))
 
 # Owner asked (15/12/2026) to remove the QR placeholders and the comment mode from the site.
 subprocess.run([sys.executable, os.path.join(here, 'strip.py'), out], check=True)
+
+# Phone layout (17/12/2026): stack grids, resize type and photos below 760px; keep the 80% zoom for desktop only.
+subprocess.run([sys.executable, os.path.join(here, 'mobile.py'), out], check=True)
