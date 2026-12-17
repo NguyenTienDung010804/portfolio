@@ -39,37 +39,20 @@
 .aspire .mono,.aspire .tag{margin:0}.aspire .mono{font-weight:700;font-size:clamp(14px,1.25vw,19px);color:#2A0F57;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.8)}.aspire .tag{font-weight:600;font-size:clamp(22px,2vw,32px);color:#2A0F57;text-shadow:0 0 22px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}
 
 /* bridge */
-#bridge{position:relative;height:340vh;padding:0;background:#0E0720;color:#fff;--p:0}
-#bridge .bpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
-.bgrid{position:absolute;inset:-10%;background-image:linear-gradient(rgba(201,168,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,255,.07) 1px,transparent 1px);background-size:56px 56px;transform:perspective(900px) rotateX(calc(58deg - var(--p)*30deg)) translateY(calc(var(--p)*-80px));transform-origin:50% 100%;mask-image:radial-gradient(70% 60% at 50% 55%,#000,transparent)}
-#bridge .bpin:before{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(123,63,228,.35),transparent 60%);left:50%;top:50%;transform:translate(-50%,-50%) scale(calc(.6 + var(--p)*.6))}
-.blines{position:absolute;inset:0;width:100%;height:100%}
-.blines path{fill:none;stroke:url(#bl);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,(var(--p) - .25)*3.2,1));filter:drop-shadow(0 0 6px rgba(201,168,255,.7))}
-.bnode{position:absolute;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(201,168,255,.08),0 20px 50px -20px rgba(123,63,228,.6);min-width:190px;opacity:clamp(0,(var(--p) - var(--d))*8,1);transform:translate(-50%,-50%) translateY(calc((1 - clamp(0,(var(--p) - var(--d))*8,1))*30px));transition:none}
-.bnode i{font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.2em;color:#C9A8FF}
-.bnode b{display:block;font-family:'Newsreader',serif;font-weight:500;font-size:22px;margin:2px 0}
-.bnode span{font-size:13px;color:#CFC6E4}
-.n1{left:18%;top:28%;--d:.04}.n2{left:82%;top:28%;--d:.09}.n3{left:50%;top:14%;--d:.14}
-.bcore{position:absolute;left:50%;top:50%;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%) scale(calc(.4 + clamp(0,(var(--p) - .45)*4,1)*.6));opacity:clamp(0,(var(--p) - .42)*6,1);background:radial-gradient(circle at 35% 30%,#ffb3b3,#c0392b 70%);box-shadow:0 0 0 10px rgba(255,138,138,.12),0 0 60px 10px rgba(255,107,107,.45)}
-.bcore em{font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;letter-spacing:.12em;font-size:15px}
-.bcore:after{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px dashed rgba(255,138,138,.5);animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bcopy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(880px,88vw);text-align:center;pointer-events:none}
-.bt{position:absolute;inset:auto 0;top:50%;margin:0;font-family:'Newsreader',serif;font-size:clamp(28px,4.2vw,64px);line-height:1.08;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(14,7,32,.9);opacity:0;transform:translateY(-50%)}
-.bt .mono{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#C9A8FF;margin-bottom:14px}
-.bt .hl2{background:linear-gradient(90deg,#C9A8FF,#E9D8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hlr{color:#ff8a8a}
-.t1{opacity:calc(1 - clamp(0,(var(--p) - .2)*8,1));transform:translateY(calc(-50% - clamp(0,(var(--p) - .2)*8,1)*30px))}
-.t2{--a:.26;--b:.5}.t3{--a:.52;--b:.74}
-.t2,.t3{opacity:calc(min(clamp(0,(var(--p) - var(--a))*10,1),1 - clamp(0,(var(--p) - var(--b))*10,1)));transform:translateY(calc(-50% + (1 - clamp(0,(var(--p) - var(--a))*10,1))*30px))}
-.t4{opacity:clamp(0,(var(--p) - .78)*8,1);transform:translateY(calc(-50% + (1 - clamp(0,(var(--p) - .78)*8,1))*30px))}
-.t2,.t3,.t4{top:auto;bottom:-36vh;font-size:clamp(26px,3.4vw,52px)}
-.bgo{display:table;margin:22px auto 0;font-family:'Geist',sans-serif;font-size:15px;color:#fff;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);pointer-events:auto;text-shadow:none}
-.bbar{position:absolute;left:50%;bottom:22px;width:min(320px,60vw);height:2px;background:rgba(255,255,255,.12);transform:translateX(-50%);border-radius:2px}
-.bbar i{display:block;height:100%;width:calc(var(--p)*100%);background:linear-gradient(90deg,#C9A8FF,#ff8a8a);border-radius:2px}
-@media (max-width:760px){#bridge{height:300vh}.bnode{min-width:0;padding:10px 12px}.bnode b{font-size:17px}.bnode span{font-size:11px}.n1{left:27%;top:21%}.n2{left:73%;top:21%}.n3{top:37%}.bnode{min-width:40vw;max-width:44vw}.n3{min-width:0}.bnode b{font-size:15px}.bnode span{font-size:10.5px}.bcore{top:52%}.bcore{width:70px;height:70px}.t2,.t3,.t4{bottom:-44vh;font-size:clamp(22px,6.2vw,30px)}.bt{font-size:clamp(24px,7vw,34px)}}
-@media (prefers-reduced-motion:reduce){#bridge{height:auto}#bridge .bpin{position:relative;height:auto;min-height:100vh}#bridge{--p:1}.t2,.t3{opacity:0}}
-body.inbridge .map{opacity:0!important;pointer-events:none!important}
+.exp{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.exp li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.exp i{font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.15em;color:#fff;background:var(--p2);border-radius:10px;padding:7px 8px}
+.exp b{display:block;font-family:'Newsreader',serif;font-weight:500;font-size:18px;line-height:1.15;color:var(--p)}
+.exp span{font-size:12.5px;color:var(--mut);line-height:1.3;display:block;margin-top:3px}
+#bridge h2{font-size:clamp(36px,4vw,64px)}
+@media (max-width:860px){.exp li{padding:10px}.exp b{font-size:15px}.exp span{font-size:11px}#bridge .bviz{display:none}#bridge h2{font-size:32px}}
+.bend{font-family:'Newsreader',serif;font-size:clamp(22px,2vw,30px);color:var(--p);margin:24px 0 0}
+.bviz{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.4vw,32px);box-shadow:0 30px 60px -40px rgba(42,15,87,.35)}
+.bviz svg{width:100%;height:auto;display:block}
+.bviz .chip{fill:#F3EEFC;stroke:#D6CCEA}.bviz .k{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#8B6FC9;letter-spacing:2px}.bviz .t{font-family:'Newsreader',serif;font-size:19px;fill:#3A1C6E}
+.bviz .flow{animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-26}}
+.bviz .spin{transform-origin:350px 250px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bviz .flow,.bviz .spin{animation:none}}
 </style>
 <style>
 :root{--ink:#1D1530;--p:#3E1A75;--p2:#6A2FB8;--bg:#FAF7F2;--mut:#6B6280;--line:rgba(62,26,117,.12)}
@@ -346,27 +329,43 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
 </aside>
 
 <!-- BRIDGE: founder story -->
-<section id="bridge" aria-label="Why I built TrustLedger">
- <div class="bpin">
-  <div class="bgrid" aria-hidden="true"></div>
-  <svg class="blines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-   <defs><linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#C9A8FF"/><stop offset="1" stop-color="#ff8a8a"/></linearGradient></defs>
-   <path pathLength="1" d="M180 168 C 380 168, 420 300, 500 300"/>
-   <path pathLength="1" d="M820 168 C 620 168, 580 300, 500 300"/>
-   <path pathLength="1" d="M500 110 C 500 200, 500 250, 500 300"/>
-  </svg>
-  <div class="bnode n1"><i>01</i><b>Bank</b><span>MB Bank Innovation Lab</span></div>
-  <div class="bnode n2"><i>02</i><b>Audit &amp; accounting</b><span>EY Vietnam · NEU Auditing</span></div>
-  <div class="bnode n3"><i>03</i><b>Volunteering</b><span>Kiva interpreter</span></div>
-  <div class="bcore" aria-hidden="true"><em>SME</em></div>
-  <div class="bcopy">
-   <p class="bt t1"><span class="mono">Before the pitch</span>I've sat on every side of the table.</p>
-   <p class="bt t2">In banking, in audit, in volunteering, I saw the same thing: <span class="hl2">SMEs left behind.</span></p>
-   <p class="bt t3">I ran into the same gap <span class="hlr">again and again.</span></p>
-   <p class="bt t4">What follows is my answer to <span class="hl2">one of them.</span><a href="#context" class="bgo">See the start-up ↓</a></p>
+<section class="st" id="bridge" aria-label="Why I built TrustLedger">
+ <div class="wrap g2">
+  <div>
+   <div class="step rv"><em>Before the pitch</em> Why me</div>
+   <h2 class="rv">I've sat on every side <span class="hl2">of the table.</span></h2>
+   <p class="lead rv d1">In banking, audit and volunteering, I kept meeting the same people: <b class="gapnote">SMEs left behind.</b> I ran into the same gap again and again.</p>
+   <ul class="exp">
+    <li class="rv d1"><i>01</i><div><b>Bank</b><span>MB Bank Innovation Lab</span></div></li>
+    <li class="rv d2"><i>02</i><div><b>Audit &amp; accounting</b><span>EY Vietnam · NEU Auditing</span></div></li>
+    <li class="rv d3"><i>03</i><div><b>Volunteering</b><span>Kiva interpreter</span></div></li>
+   </ul>
+   <p class="bend rv d3">What follows is my answer to <span class="hl2">one of them.</span></p>
   </div>
-  <div class="bbar" aria-hidden="true"><i></i></div>
+  <div class="bviz rv d1" aria-hidden="true">
+   <svg viewBox="0 0 520 440">
+    <defs>
+     <linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#B89BF0"/><stop offset="1" stop-color="#ff8a8a"/></linearGradient>
+     <radialGradient id="bc" cx=".35" cy=".3"><stop offset="0" stop-color="#ffc2c2"/><stop offset=".7" stop-color="#d9534f"/></radialGradient>
+     <radialGradient id="bh"><stop offset="0" stop-color="#ff8a8a" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a8a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g fill="none" stroke="url(#bl)" stroke-width="2.4" stroke-dasharray="6 7" class="flow">
+     <path d="M150 92 C 230 92, 300 160, 300 250"/><path d="M150 220 C 220 220, 260 250, 300 250"/><path d="M150 348 C 230 348, 300 330, 300 250"/>
+    </g>
+    <g font-family="Geist, sans-serif">
+     <g transform="translate(14,62)"><rect width="140" height="60" rx="18" class="chip"/><text x="18" y="24" class="k">01</text><text class="t" x="18" y="47">Bank</text></g>
+     <g transform="translate(14,190)"><rect width="140" height="60" rx="18" class="chip"/><text x="18" y="24" class="k">02</text><text class="t" x="18" y="47">Audit</text></g>
+     <g transform="translate(14,318)"><rect width="140" height="60" rx="18" class="chip"/><text x="18" y="24" class="k">03</text><text class="t" x="18" y="47">Volunteer</text></g>
+    </g>
+    <circle cx="350" cy="250" r="110" fill="url(#bh)" class="pulse"/>
+    <circle cx="350" cy="250" r="52" fill="url(#bc)"/>
+    <circle cx="350" cy="250" r="74" fill="none" stroke="#ff8a8a" stroke-opacity=".5" stroke-dasharray="4 6" class="spin"/>
+    <text x="350" y="257" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="20" fill="#fff" letter-spacing="2">SME</text>
+    <text x="350" y="356" text-anchor="middle" font-family="Newsreader, serif" font-size="20" fill="#6A2FB8">The same gap, every time</text>
+   </svg>
+  </div>
  </div>
+ <div class="next rv">So here's the context ↓</div>
 </section>
 
 <section class="st" id="context">
@@ -522,15 +521,15 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
    <div><span class="mono">My journey</span><h2 style="margin-bottom:0">How I got here.</h2></div>
   </div>
   <div class="track" id="track">
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/7075a6e4340364e6bc3c597a17509813.webp" srcset="img/s/7075a6e4340364e6bc3c597a17509813.webp 720w, img/w/7075a6e4340364e6bc3c597a17509813.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="TÍNH collection"><div class="t"><span class="yr">2022 – 2023 · Co-founder</span><h3>ALLY, upcycled fashion</h3><p>Led 14 people, launched 3 collections and reached 60K+ views, but few sales. It taught me to start from what users need, not what I believe in.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp" srcset="img/s/892aeaa41bd7e12bbae2cc27d21cbf19.webp 720w, img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="The Hanoi Run Club"><div class="t"><span class="yr">Co-founder</span><h3>The Hanoi Run Club</h3><p>A run club for young people, now one of Hanoi's largest with 4,300+ followers and collabs with HOKA, Huawei, On and Puma. Build the community first.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/a4718065da468dcbb87eb4a366123318.webp" srcset="img/s/a4718065da468dcbb87eb4a366123318.webp 720w, img/w/a4718065da468dcbb87eb4a366123318.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving First Prize at NEU"><div class="t"><span class="yr">2024 · Research</span><h3>First Prize, NEU · ICFAA 2024</h3><p>A systematic review of how IFRS compliance affects the risk of Vietnamese banks. When members left halfway, we reorganised and finished.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/aac633ca1725489ba2961f38b057573a.webp" srcset="img/s/aac633ca1725489ba2961f38b057573a.webp 720w, img/w/aac633ca1725489ba2961f38b057573a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="At MB Innovation Lab"><div class="t"><span class="yr">2024 – 2025 · MB Bank</span><h3>Innovation Lab, Debt Ledger</h3><p>Interviewed shop owners, designed QR debt collection and clear payment states, and built an n8n + LLM feedback workflow on my own initiative.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp" srcset="img/s/80b6fee87ceebbe5a4966efaa4dc99cf.webp 720w, img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving Second Prize at NEU"><div class="t"><span class="yr">2025 · Research</span><h3>Second Prize, NEU · Eureka semifinal</h3><p>How AI recommendation algorithms drive Gen Z to quit short-video apps. The start of my interest in trustworthy AI.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp" srcset="img/s/9771e94f5cb17b1c86ad2fcae82bccb6.webp 720w, img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving the EY scholarship"><div class="t"><span class="yr">Feb 2025 · Scholarship</span><h3>EY · ACCA · NEU Pathway</h3><p>Named one of the “Future Leaders” of the Pathway to Strategic Business Leaders 2025 programme.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/f00588c7d34f2416c1236f67098c995c.webp" srcset="img/s/f00588c7d34f2416c1236f67098c995c.webp 720w, img/w/f00588c7d34f2416c1236f67098c995c.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="With the EY Vietnam team"><div class="t"><span class="yr">2025 – now · EY Vietnam</span><h3>Technology Audit Associate</h3><p>12 major clients. Redesigned Excel workpapers to cut errors and proposed a usability feature endorsed by management.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/d589306e07b81a961d76d34af48c773d.webp" srcset="img/s/d589306e07b81a961d76d34af48c773d.webp 720w, img/w/d589306e07b81a961d76d34af48c773d.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Outstanding Student of NEU"><div class="t"><span class="yr">Jan 2026</span><h3>Outstanding Student of NEU</h3><p>After a slow start balanced against several part-time jobs, I rebuilt how I study. Proof I can learn my way into a new field.</p></div></article>
-   <article class="card"><img loading="lazy" decoding="async" src="img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp" srcset="img/s/a30a1abb8a1fed65cfb71dbcb308f56a.webp 720w, img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="NEU Concert key visual on stage"><div class="t"><span class="yr">Creative</span><h3>Photography &amp; illustration</h3><p>Photographer for Youth NEU Media and designer of the NEU Concert 2025 key visual and mascot.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/7075a6e4340364e6bc3c597a17509813.webp" srcset="img/s/7075a6e4340364e6bc3c597a17509813.webp 720w, img/w/7075a6e4340364e6bc3c597a17509813.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="TÍNH collection"><div class="t" x="18" y="47" <span class="yr">2022 – 2023 · Co-founder</span><h3>ALLY, upcycled fashion</h3><p>Led 14 people, launched 3 collections and reached 60K+ views, but few sales. It taught me to start from what users need, not what I believe in.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp" srcset="img/s/892aeaa41bd7e12bbae2cc27d21cbf19.webp 720w, img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="The Hanoi Run Club"><div class="t" x="18" y="47" <span class="yr">Co-founder</span><h3>The Hanoi Run Club</h3><p>A run club for young people, now one of Hanoi's largest with 4,300+ followers and collabs with HOKA, Huawei, On and Puma. Build the community first.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/a4718065da468dcbb87eb4a366123318.webp" srcset="img/s/a4718065da468dcbb87eb4a366123318.webp 720w, img/w/a4718065da468dcbb87eb4a366123318.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving First Prize at NEU"><div class="t" x="18" y="47" <span class="yr">2024 · Research</span><h3>First Prize, NEU · ICFAA 2024</h3><p>A systematic review of how IFRS compliance affects the risk of Vietnamese banks. When members left halfway, we reorganised and finished.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/aac633ca1725489ba2961f38b057573a.webp" srcset="img/s/aac633ca1725489ba2961f38b057573a.webp 720w, img/w/aac633ca1725489ba2961f38b057573a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="At MB Innovation Lab"><div class="t" x="18" y="47" <span class="yr">2024 – 2025 · MB Bank</span><h3>Innovation Lab, Debt Ledger</h3><p>Interviewed shop owners, designed QR debt collection and clear payment states, and built an n8n + LLM feedback workflow on my own initiative.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp" srcset="img/s/80b6fee87ceebbe5a4966efaa4dc99cf.webp 720w, img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving Second Prize at NEU"><div class="t" x="18" y="47" <span class="yr">2025 · Research</span><h3>Second Prize, NEU · Eureka semifinal</h3><p>How AI recommendation algorithms drive Gen Z to quit short-video apps. The start of my interest in trustworthy AI.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp" srcset="img/s/9771e94f5cb17b1c86ad2fcae82bccb6.webp 720w, img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving the EY scholarship"><div class="t" x="18" y="47" <span class="yr">Feb 2025 · Scholarship</span><h3>EY · ACCA · NEU Pathway</h3><p>Named one of the “Future Leaders” of the Pathway to Strategic Business Leaders 2025 programme.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/f00588c7d34f2416c1236f67098c995c.webp" srcset="img/s/f00588c7d34f2416c1236f67098c995c.webp 720w, img/w/f00588c7d34f2416c1236f67098c995c.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="With the EY Vietnam team"><div class="t" x="18" y="47" <span class="yr">2025 – now · EY Vietnam</span><h3>Technology Audit Associate</h3><p>12 major clients. Redesigned Excel workpapers to cut errors and proposed a usability feature endorsed by management.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/d589306e07b81a961d76d34af48c773d.webp" srcset="img/s/d589306e07b81a961d76d34af48c773d.webp 720w, img/w/d589306e07b81a961d76d34af48c773d.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Outstanding Student of NEU"><div class="t" x="18" y="47" <span class="yr">Jan 2026</span><h3>Outstanding Student of NEU</h3><p>After a slow start balanced against several part-time jobs, I rebuilt how I study. Proof I can learn my way into a new field.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp" srcset="img/s/a30a1abb8a1fed65cfb71dbcb308f56a.webp 720w, img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="NEU Concert key visual on stage"><div class="t" x="18" y="47" <span class="yr">Creative</span><h3>Photography &amp; illustration</h3><p>Photographer for Youth NEU Media and designer of the NEU Concert 2025 key visual and mascot.</p></div></article>
    <article class="card end iid"><div><span class="mono" style="color:#D9C8FA">Next</span><h3 style="font-size:40px">Tsinghua SIGS · IID</h3><p style="color:#E4DDF2">To grow into a tech leader who identifies, redefines and solves real-world problems, starting with TrustLedger.</p></div></article>
   </div>
   <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
@@ -598,6 +597,5 @@ addEventListener('scroll',move,{passive:true});tr.addEventListener('scroll',move
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
-<script src="js/bridge.js" defer></script>
 </body>
 </html>
