@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nguyen Tien Dung · Portfolio &amp; TrustLedger</title>
 <meta name="description" content="Nguyen Tien Dung: from auditing trust to designing trust. Portfolio and TrustLedger start-up pitch.">
-<link rel="preload" as="image" href="img/w/8e1c104c3f6b85798019fdce1eda4779.webp">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="image" href="img/hero/d.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/m.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hTc62bBb5sZYj91MWMj6ST/FlaDmK6fSK9FkUC8WS2g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#3E1A75">
+<style>@font-face{font-family:'Geist';font-weight:300 700;font-display:swap;src:url(fonts2/geist.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-weight:400 600;font-display:swap;src:url(fonts2/mono.woff2) format('woff2')}@font-face{font-family:'Newsreader';font-weight:300 700;font-display:swap;src:url(fonts2/news.woff2) format('woff2')}@font-face{font-family:'Pinyon Script';font-display:swap;src:url(fonts2/pinyon.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc0.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc1.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc2.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc3.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc4.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc5.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc6.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc7.woff2) format('woff2')}</style>
 <style>
 :root{--ink:#1D1530;--p:#3E1A75;--p2:#6A2FB8;--bg:#FAF7F2;--mut:#6B6280;--line:rgba(62,26,117,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -26,7 +32,7 @@ nav div a{margin-left:22px;text-decoration:none;font-size:14px;color:var(--p)}
 nav .cta{background:var(--p);color:#fff;padding:8px 16px;border-radius:99px}
 /* hero */
 header{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#CFE0F7}
-header>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 92%;transform:scale(1.06);animation:zoom 2.4s ease-out forwards}
+header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 92%;transform:scale(1.06);animation:zoom 2.4s ease-out forwards}
 @keyframes zoom{to{transform:scale(1)}}
 header:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(rgba(250,247,242,0),var(--bg))}
 .hero{position:relative;z-index:1;text-align:center;padding-top:9vh}
@@ -212,14 +218,14 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
  .map a{flex-direction:column;gap:4px}.map i{width:28px;height:28px;font-size:12px}.map span{font-size:11.5px;padding:0;background:none!important}.map a.on span{font-size:13px}.map a.on i{transform:scale(1.15)}
  .map.ondark{background:rgba(23,12,46,.94)}}
 @media (max-width:860px){.st{min-height:auto;padding:130px 0 80px}.nums{gap:28px}.dots{max-width:360px}.stack{height:360px}.seen,.tools,.pipe{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}.pipe:before{display:none}.scatter{height:300px}.chip{font-size:13px;padding:7px 12px}.scatter .lender{padding:14px 16px;font-size:15px}.scatter .q{font-size:56px}.st h2{font-size:clamp(34px,9vw,48px)}.next{display:none}.dots{aspect-ratio:auto;height:220px}.scatter .lender{top:auto;bottom:16px;right:50%;transform:translateX(50%)}.scatter .q{left:50%;top:62%}.scatter:before{display:none}.c2{left:46%;top:40%}.c6{left:52%;top:8%}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}header>img{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}header img{animation:none}}
 </style>
 </head>
 <body>
 <nav id="nav"><b>Dung · 阮进勇</b><div><a href="#context">Pitch</a><a href="#prototype">Prototype</a><a href="#about">About</a><a href="#journey">Journey</a><a class="cta" href="https://trustledger-app.vercel.app/" target="_blank" rel="noopener">Try TrustLedger ↗</a></div></nav>
 
 <header>
- <img src="img/w/8e1c104c3f6b85798019fdce1eda4779.webp" alt="Watercolor of the Tsinghua gate under a blue sky">
+ <picture><source media="(max-width:760px)" srcset="img/hero/m.webp"><img src="img/hero/d.webp" alt="Watercolor of the Tsinghua gate under a blue sky" fetchpriority="high" decoding="async" width="1920" height="1343"></picture>
  <div class="hero wrap">
   <h1>Portfolio</h1>
   <div class="nm">Nguyen Tien Dung<span>阮进勇</span></div>
@@ -268,8 +274,8 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
    </div>
   </div>
   <div class="stack rv d1">
-   <div class="ph"><img loading="lazy" src="img/w/def1800ba037fbc2cad6ea9d5b42e47c.webp" alt="Kiva visit featured in Baothanhhoa.vn"></div>
-   <div class="ph s2"><img loading="lazy" src="img/w/aac633ca1725489ba2961f38b057573a.webp" alt="At MB Innovation Lab"></div>
+   <div class="ph"><img loading="lazy" decoding="async" src="img/w/def1800ba037fbc2cad6ea9d5b42e47c.webp" srcset="img/s/def1800ba037fbc2cad6ea9d5b42e47c.webp 720w, img/w/def1800ba037fbc2cad6ea9d5b42e47c.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Kiva visit featured in Baothanhhoa.vn"></div>
+   <div class="ph s2"><img loading="lazy" decoding="async" src="img/w/aac633ca1725489ba2961f38b057573a.webp" srcset="img/s/aac633ca1725489ba2961f38b057573a.webp 720w, img/w/aac633ca1725489ba2961f38b057573a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="At MB Innovation Lab"></div>
   </div>
  </div>
  <div class="next rv">Why hasn't anyone fixed it? ↓</div>
@@ -320,15 +326,15 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
    <div class="browser">
     <div class="bar"><i></i><i></i><i></i><span>trustledger-app.vercel.app</span></div>
     <div class="screens" id="screens">
-     <img class="on" src="img/tl/home.webp" alt="TrustLedger landing page">
-     <img loading="lazy" src="img/tl/overview.webp" alt="Owner overview with credit score">
-     <img loading="lazy" src="img/tl/passport.webp" alt="Credit passport page">
-     <img loading="lazy" src="img/tl/trust.webp" alt="Data trust page">
-     <img loading="lazy" src="img/tl/forecast.webp" alt="Cash-flow forecast">
-     <img loading="lazy" src="img/tl/upload.webp" alt="Uploading evidence">
+     <img class="on" src="img/s/tl-home.webp" srcset="img/s/tl-home.webp 1000w, img/tl/home.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="TrustLedger landing page">
+     <img loading="lazy" decoding="async" src="img/s/tl-overview.webp" srcset="img/s/tl-overview.webp 1000w, img/tl/overview.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Owner overview with credit score">
+     <img loading="lazy" decoding="async" src="img/s/tl-passport.webp" srcset="img/s/tl-passport.webp 1000w, img/tl/passport.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Credit passport page">
+     <img loading="lazy" decoding="async" src="img/s/tl-trust.webp" srcset="img/s/tl-trust.webp 1000w, img/tl/trust.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Data trust page">
+     <img loading="lazy" decoding="async" src="img/s/tl-forecast.webp" srcset="img/s/tl-forecast.webp 1000w, img/tl/forecast.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Cash-flow forecast">
+     <img loading="lazy" decoding="async" src="img/s/tl-upload.webp" srcset="img/s/tl-upload.webp 1000w, img/tl/upload.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Uploading evidence">
     </div>
    </div>
-   <div class="phone"><img loading="lazy" src="img/tl/mobile.webp" alt="TrustLedger on a phone"></div>
+   <div class="phone"><img loading="lazy" decoding="async" src="img/tl/mobile.webp" alt="TrustLedger on a phone"></div>
   </div>
   <p class="cap" id="cap"></p>
   <div style="display:flex;gap:14px;flex-wrap:wrap" class="rv">
@@ -360,7 +366,7 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
     <h2 class="rv">An auditor by training, curious by habit.</h2>
     <p class="lead rv d1">Auditing student at NEU and Technology Audit Associate at EY Vietnam. Three words describe me best.</p>
    </div>
-   <div class="ph rv d1" style="background:linear-gradient(160deg,#EFE8FB,#fff)"><img loading="lazy" src="img/8ce03ecdcb601f616d74a0131fc73b50.webp" alt="Nguyen Tien Dung holding his research awards" style="object-fit:contain;max-height:440px"></div>
+   <div class="ph rv d1" style="background:linear-gradient(160deg,#EFE8FB,#fff)"><img loading="lazy" decoding="async" src="img/8ce03ecdcb601f616d74a0131fc73b50.webp" alt="Nguyen Tien Dung holding his research awards" style="object-fit:contain;max-height:440px"></div>
   </div>
   <div class="ds">
    <div class="rv"><b>D</b><h4>Dynamic</h4><p>Fashion, a bank's innovation lab, research, an audit firm. Moving between worlds made openness a habit.</p></div>
@@ -379,15 +385,15 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
    <span class="hint">Keep scrolling · swipe on mobile →</span>
   </div>
   <div class="track" id="track">
-   <article class="card"><img loading="lazy" src="img/w/7075a6e4340364e6bc3c597a17509813.webp" alt="TÍNH collection"><div class="t"><span class="yr">2022 – 2023 · Co-founder</span><h3>ALLY, upcycled fashion</h3><p>Led 14 people, launched 3 collections and reached 60K+ views, but few sales. It taught me to start from what users need, not what I believe in.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp" alt="The Hanoi Run Club"><div class="t"><span class="yr">Co-founder</span><h3>The Hanoi Run Club</h3><p>A run club for young people, now one of Hanoi's largest with 4,300+ followers and collabs with HOKA, Huawei, On and Puma. Build the community first.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/a4718065da468dcbb87eb4a366123318.webp" alt="Receiving First Prize at NEU"><div class="t"><span class="yr">2024 · Research</span><h3>First Prize, NEU · ICFAA 2024</h3><p>A systematic review of how IFRS compliance affects the risk of Vietnamese banks. When members left halfway, we reorganised and finished.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/aac633ca1725489ba2961f38b057573a.webp" alt="At MB Innovation Lab"><div class="t"><span class="yr">2024 – 2025 · MB Bank</span><h3>Innovation Lab, Debt Ledger</h3><p>Interviewed shop owners, designed QR debt collection and clear payment states, and built an n8n + LLM feedback workflow on my own initiative.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp" alt="Receiving Second Prize at NEU"><div class="t"><span class="yr">2025 · Research</span><h3>Second Prize, NEU · Eureka semifinal</h3><p>How AI recommendation algorithms drive Gen Z to quit short-video apps. The start of my interest in trustworthy AI.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp" alt="Receiving the EY scholarship"><div class="t"><span class="yr">Feb 2025 · Scholarship</span><h3>EY · ACCA · NEU Pathway</h3><p>Named one of the “Future Leaders” of the Pathway to Strategic Business Leaders 2025 programme.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/f00588c7d34f2416c1236f67098c995c.webp" alt="With the EY Vietnam team"><div class="t"><span class="yr">2025 – now · EY Vietnam</span><h3>Technology Audit Associate</h3><p>12 major clients. Redesigned Excel workpapers to cut errors and proposed a usability feature endorsed by management.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/d589306e07b81a961d76d34af48c773d.webp" alt="Outstanding Student of NEU"><div class="t"><span class="yr">Jan 2026</span><h3>Outstanding Student of NEU</h3><p>After a slow start balanced against several part-time jobs, I rebuilt how I study. Proof I can learn my way into a new field.</p></div></article>
-   <article class="card"><img loading="lazy" src="img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp" alt="NEU Concert key visual on stage"><div class="t"><span class="yr">Creative</span><h3>Photography &amp; illustration</h3><p>Photographer for Youth NEU Media and designer of the NEU Concert 2025 key visual and mascot.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/7075a6e4340364e6bc3c597a17509813.webp" srcset="img/s/7075a6e4340364e6bc3c597a17509813.webp 720w, img/w/7075a6e4340364e6bc3c597a17509813.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="TÍNH collection"><div class="t"><span class="yr">2022 – 2023 · Co-founder</span><h3>ALLY, upcycled fashion</h3><p>Led 14 people, launched 3 collections and reached 60K+ views, but few sales. It taught me to start from what users need, not what I believe in.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp" srcset="img/s/892aeaa41bd7e12bbae2cc27d21cbf19.webp 720w, img/w/892aeaa41bd7e12bbae2cc27d21cbf19.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="The Hanoi Run Club"><div class="t"><span class="yr">Co-founder</span><h3>The Hanoi Run Club</h3><p>A run club for young people, now one of Hanoi's largest with 4,300+ followers and collabs with HOKA, Huawei, On and Puma. Build the community first.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/a4718065da468dcbb87eb4a366123318.webp" srcset="img/s/a4718065da468dcbb87eb4a366123318.webp 720w, img/w/a4718065da468dcbb87eb4a366123318.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving First Prize at NEU"><div class="t"><span class="yr">2024 · Research</span><h3>First Prize, NEU · ICFAA 2024</h3><p>A systematic review of how IFRS compliance affects the risk of Vietnamese banks. When members left halfway, we reorganised and finished.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/aac633ca1725489ba2961f38b057573a.webp" srcset="img/s/aac633ca1725489ba2961f38b057573a.webp 720w, img/w/aac633ca1725489ba2961f38b057573a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="At MB Innovation Lab"><div class="t"><span class="yr">2024 – 2025 · MB Bank</span><h3>Innovation Lab, Debt Ledger</h3><p>Interviewed shop owners, designed QR debt collection and clear payment states, and built an n8n + LLM feedback workflow on my own initiative.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp" srcset="img/s/80b6fee87ceebbe5a4966efaa4dc99cf.webp 720w, img/w/80b6fee87ceebbe5a4966efaa4dc99cf.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving Second Prize at NEU"><div class="t"><span class="yr">2025 · Research</span><h3>Second Prize, NEU · Eureka semifinal</h3><p>How AI recommendation algorithms drive Gen Z to quit short-video apps. The start of my interest in trustworthy AI.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp" srcset="img/s/9771e94f5cb17b1c86ad2fcae82bccb6.webp 720w, img/w/9771e94f5cb17b1c86ad2fcae82bccb6.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Receiving the EY scholarship"><div class="t"><span class="yr">Feb 2025 · Scholarship</span><h3>EY · ACCA · NEU Pathway</h3><p>Named one of the “Future Leaders” of the Pathway to Strategic Business Leaders 2025 programme.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/f00588c7d34f2416c1236f67098c995c.webp" srcset="img/s/f00588c7d34f2416c1236f67098c995c.webp 720w, img/w/f00588c7d34f2416c1236f67098c995c.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="With the EY Vietnam team"><div class="t"><span class="yr">2025 – now · EY Vietnam</span><h3>Technology Audit Associate</h3><p>12 major clients. Redesigned Excel workpapers to cut errors and proposed a usability feature endorsed by management.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/d589306e07b81a961d76d34af48c773d.webp" srcset="img/s/d589306e07b81a961d76d34af48c773d.webp 720w, img/w/d589306e07b81a961d76d34af48c773d.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Outstanding Student of NEU"><div class="t"><span class="yr">Jan 2026</span><h3>Outstanding Student of NEU</h3><p>After a slow start balanced against several part-time jobs, I rebuilt how I study. Proof I can learn my way into a new field.</p></div></article>
+   <article class="card"><img loading="lazy" decoding="async" src="img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp" srcset="img/s/a30a1abb8a1fed65cfb71dbcb308f56a.webp 720w, img/w/a30a1abb8a1fed65cfb71dbcb308f56a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="NEU Concert key visual on stage"><div class="t"><span class="yr">Creative</span><h3>Photography &amp; illustration</h3><p>Photographer for Youth NEU Media and designer of the NEU Concert 2025 key visual and mascot.</p></div></article>
    <article class="card end"><div><span class="mono" style="color:#D9C8FA">Next</span><h3 style="font-size:40px">Tsinghua SIGS · IID</h3><p style="color:#E4DDF2">To grow into a tech leader who identifies, redefines and solves real-world problems, starting with TrustLedger.</p></div></article>
   </div>
   <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
@@ -438,6 +444,7 @@ const move=()=>{if(!mq.matches){pg.style.width=(tr.scrollLeft/(tr.scrollWidth-tr
  tr.style.transform=`translate3d(${-p*(tr.scrollWidth-innerWidth+60)}px,0,0)`;pg.style.width=p*100+'%'};
 addEventListener('scroll',move,{passive:true});tr.addEventListener('scroll',move,{passive:true});addEventListener('resize',size);addEventListener('load',size);size();
 })();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
 </body>
 </html>
