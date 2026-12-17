@@ -3,8 +3,9 @@
 Website: https://nguyentiendung010804.github.io/portfolio/ — repo này, GitHub Pages từ nhánh `main` (thư mục gốc).
 
 ## Nguồn nội dung
-- Nội dung gốc là artifact Claude Design "Portfolio" (tài khoản mới, dựng lại 17/12/2026):
-  https://claude.ai/artifact/XEtWssgSFLLfrhJSoNZT6m (slug `f4e2937d-66dd-4be7-9b55-3882b8a701c6`). File thiết kế: `project/Main.dc.html`.
+- Nội dung gốc là artifact Claude Design **"Portfolio 2"** (tài khoản mới, tạo 17/12/2026): https://claude.ai/artifact/EnRSuMFUTcNV8V6hdz1KQW
+  (slug `6f9e5685-dae7-45ba-bc49-b6434d56ad6b`). File thiết kế: `project/Main.dc.html`. Mọi chỉnh sửa từ giờ làm trên artifact này.
+- Artifact **"Backup"** (https://claude.ai/artifact/XEtWssgSFLLfrhJSoNZT6m, slug `f4e2937d-66dd-4be7-9b55-3882b8a701c6`) là bản sao lưu nguyên trạng, không sửa.
   Người dùng sửa mọi phần tử ngay trên artifact này (bấm đúp để sửa chữ, thả ảnh vào, đổi màu...) rồi nhắn "cập nhật web".
 - Link web https://nguyentiendung010804.github.io/portfolio/ là GitHub Pages của repo này, không phụ thuộc artifact nên sửa artifact không làm hỏng link.
 - Ảnh trong artifact là bản tải lên `/_blob/<id mới>`. `_source/blob_map.json` ghi id mới -> id cũ để `build.py`

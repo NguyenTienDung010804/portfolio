@@ -2,7 +2,7 @@
 import re, os, sys, subprocess, json
 src, out = sys.argv[1], sys.argv[2]
 t = open(src).read()
-origin = 'https://f4e2937d-66dd-4be7-9b55-3882b8a701c6.frame.claudeusercontent.com'  # artifact "Portfolio" (new account), used only for images not in _source/blobs
+origin = 'https://6f9e5685-dae7-45ba-bc49-b6434d56ad6b.frame.claudeusercontent.com'  # artifact "Portfolio 2", used only for images not in _source/blobs
 here0 = os.path.dirname(os.path.abspath(__file__))
 src_blobs = os.path.join(here0, '..', '_source', 'blobs')
 # Images uploaded to the new artifact map back to the full-resolution originals kept in _source/blobs.
