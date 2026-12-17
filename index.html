@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="img/hero/m.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8g094gCJ/4pZuCx8RsjlFm3+jBI51Z/R9AgVvDNyFag='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eOmdisFcn7Kmf1C74sX82pYTh5BN98k4D1K+rbKeZn8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#3E1A75">
 <link rel="icon" type="image/png" sizes="192x192" href="img/logo.png?v=2">
@@ -45,10 +45,10 @@
 .exp b{display:block;font-family:'Newsreader',serif;font-weight:500;font-size:18px;line-height:1.15;color:var(--p)}
 .exp span{font-size:12.5px;color:var(--mut);line-height:1.3;display:block;margin-top:3px}
 #bridge h2{font-size:clamp(36px,4vw,64px)}
-@media (max-width:860px){.exp li{padding:10px}.exp b{font-size:15px}.exp span{font-size:11px}#bridge .bviz{display:none}#bridge h2{font-size:32px}}
+@media (max-width:860px){.exp li{padding:10px}.exp b{font-size:15px}.exp span{font-size:11px}#bridge .bviz{margin-top:18px}#bridge h2{font-size:32px}}
 .bend{font-family:'Newsreader',serif;font-size:clamp(22px,2vw,30px);color:var(--p);margin:24px 0 0}
-.bviz{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.4vw,32px);box-shadow:0 30px 60px -40px rgba(42,15,87,.35)}
-.bviz svg{width:100%;height:auto;display:block}
+.bviz{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(42,15,87,.45);border:1px solid rgba(255,255,255,.8)}
+.bviz img{width:100%;height:auto;display:block}
 .bviz .chip{fill:#F3EEFC;stroke:#D6CCEA}.bviz .k{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#8B6FC9;letter-spacing:2px}.bviz .t{font-family:'Newsreader',serif;font-size:19px;fill:#3A1C6E}
 .bviz .flow{animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-26}}
 .bviz .spin{transform-origin:350px 250px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
@@ -342,28 +342,7 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
    </ul>
    <p class="bend rv d3">What follows is my answer to <span class="hl2">one of them.</span></p>
   </div>
-  <div class="bviz rv d1" aria-hidden="true">
-   <svg viewBox="0 0 520 440">
-    <defs>
-     <linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#B89BF0"/><stop offset="1" stop-color="#ff8a8a"/></linearGradient>
-     <radialGradient id="bc" cx=".35" cy=".3"><stop offset="0" stop-color="#ffc2c2"/><stop offset=".7" stop-color="#d9534f"/></radialGradient>
-     <radialGradient id="bh"><stop offset="0" stop-color="#ff8a8a" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a8a" stop-opacity="0"/></radialGradient>
-    </defs>
-    <g fill="none" stroke="url(#bl)" stroke-width="2.4" stroke-dasharray="6 7" class="flow">
-     <path d="M150 92 C 230 92, 300 160, 300 250"/><path d="M150 220 C 220 220, 260 250, 300 250"/><path d="M150 348 C 230 348, 300 330, 300 250"/>
-    </g>
-    <g font-family="Geist, sans-serif">
-     <g transform="translate(14,62)"><rect width="140" height="60" rx="18" class="chip"/><text x="18" y="24" class="k">01</text><text class="t" x="18" y="47">Bank</text></g>
-     <g transform="translate(14,190)"><rect width="140" height="60" rx="18" class="chip"/><text x="18" y="24" class="k">02</text><text class="t" x="18" y="47">Audit</text></g>
-     <g transform="translate(14,318)"><rect width="140" height="60" rx="18" class="chip"/><text x="18" y="24" class="k">03</text><text class="t" x="18" y="47">Volunteer</text></g>
-    </g>
-    <circle cx="350" cy="250" r="110" fill="url(#bh)" class="pulse"/>
-    <circle cx="350" cy="250" r="52" fill="url(#bc)"/>
-    <circle cx="350" cy="250" r="74" fill="none" stroke="#ff8a8a" stroke-opacity=".5" stroke-dasharray="4 6" class="spin"/>
-    <text x="350" y="257" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="20" fill="#fff" letter-spacing="2">SME</text>
-    <text x="350" y="356" text-anchor="middle" font-family="Newsreader, serif" font-size="20" fill="#6A2FB8">The same gap, every time</text>
-   </svg>
-  </div>
+  <div class="bviz rv d1"><picture><source srcset="img/bridge.webp" type="image/webp"><img src="img/bridge.jpg" alt="A small family shop with strong cash flow, separated by a gap from a locked bank" width="1269" height="952" loading="lazy" decoding="async"></picture></div>
  </div>
  <div class="next rv">So here's the context ↓</div>
 </section>
@@ -569,7 +548,7 @@ document.querySelectorAll('.dots').forEach(d=>io.observe(d));
 const bub=document.getElementById('bub');const moveBub=()=>{const a=map.querySelector('a.on');if(a&&bub){bub.style.top=a.offsetTop+'px';bub.style.height=a.offsetHeight+'px'}};
 addEventListener('scroll',moveBub,{passive:true});setTimeout(moveBub,50);
 // section-by-section scrolling on desktop (mouse wheel / keys)
-const stops=[document.querySelector('header'),...secs,document.getElementById('about')];let lock=false;
+const stops=[document.querySelector('header'),document.getElementById('bridge'),...secs,document.getElementById('about')];let lock=false;
 const idx=()=>{let k=0;stops.forEach((x,i)=>{if(x.getBoundingClientRect().top<=innerHeight*.5)k=i});return k};
 const go=el=>{lock=true;scrollTo({top:el.offsetTop,behavior:'smooth'});setTimeout(()=>lock=false,900)};
 const step=(dir,e)=>{if(!matchMedia('(min-width:861px)').matches)return;if(lock){e&&e.preventDefault();return}
