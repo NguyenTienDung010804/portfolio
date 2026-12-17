@@ -3,24 +3,25 @@
 Website: https://nguyentiendung010804.github.io/portfolio/ — repo này, GitHub Pages từ nhánh `main` (thư mục gốc).
 
 ## Nguồn nội dung
-- Nội dung gốc là artifact Claude Design "Portfolio": https://claude.ai/artifact/DcQDdHnPgKTMa8zgrzm15E
-  (slug `661f0118-3cd0-4770-8430-7961d15e1745`). File thiết kế: `project/Main.dc.html`.
-- Ảnh tải công khai tại `https://661f0118-3cd0-4770-8430-7961d15e1745.frame.claudeusercontent.com/_blob/<id>`.
-- Tool artifact chỉ đọc được `Main.dc.html` từ tài khoản sở hữu artifact. Nếu chuyển tài khoản, người dùng
-  tạo bản sao artifact trong tài khoản mới, rồi sửa origin/slug trong `_tools/build.py`.
+- Nội dung gốc là artifact Claude Design **"Portfolio 2"** (tài khoản mới, tạo 17/12/2026): https://claude.ai/artifact/EnRSuMFUTcNV8V6hdz1KQW
+  (slug `6f9e5685-dae7-45ba-bc49-b6434d56ad6b`). File thiết kế: `project/Main.dc.html`. Mọi chỉnh sửa từ giờ làm trên artifact này.
+- Artifact **"Backup"** (https://claude.ai/artifact/XEtWssgSFLLfrhJSoNZT6m, slug `f4e2937d-66dd-4be7-9b55-3882b8a701c6`) là bản sao lưu nguyên trạng, không sửa.
+  Người dùng sửa mọi phần tử ngay trên artifact này (bấm đúp để sửa chữ, thả ảnh vào, đổi màu...) rồi nhắn "cập nhật web".
+- Link web https://nguyentiendung010804.github.io/portfolio/ là GitHub Pages của repo này, không phụ thuộc artifact nên sửa artifact không làm hỏng link.
+- Ảnh trong artifact là bản tải lên `/_blob/<id mới>`. `_source/blob_map.json` ghi id mới -> id cũ để `build.py`
+  lấy ảnh gốc độ phân giải đầy đủ trong `_source/blobs/` (không cần tải). Ảnh mới thêm vào thiết kế (id chưa có trong map)
+  thì `build.py` tải từ artifact, nếu không tải được thì lưu ảnh vào `_source/blobs/` và thêm dòng vào `blob_map.json`.
 
-## Bản sao nguồn (để chuyển sang tài khoản Claude mới)
-- `_source/Main.dc.html`: file thiết kế Claude Design mới nhất (lưu ngày 15/12/2026).
-- `_source/blobs/<id>`: ảnh gốc độ phân giải đầy đủ; trong Main.dc.html chúng được gọi là `/_blob/<id>`.
-- Dựng lại artifact ở tài khoản mới: tạo artifact từ type Design, upload từng ảnh trong `_source/blobs/`
-  làm asset (upload_asset), thay `/_blob/<id>` cũ bằng URL asset mới, rồi đặt nội dung vào `project/Main.dc.html`.
-  Sau đó sửa origin trong `_tools/build.py` sang artifact mới.
+## Bản sao nguồn
+- `_source/Main.dc.html`: bản thiết kế mới nhất (đã trỏ tới ảnh của artifact mới). Sau mỗi lần "cập nhật web", ghi đè file này bằng bản mới đọc từ artifact.
+- `_source/blobs/<id cũ>`: ảnh gốc độ phân giải đầy đủ.
+- Chạy thử không cần artifact: `python3 _tools/build.py _source/Main.dc.html .` cho ra đúng `index.html` hiện tại (đã kiểm tra, giống từng byte).
 
 ## Cập nhật web từ artifact ("cập nhật web")
-1. Đọc `project/Main.dc.html` của artifact (read_file), lưu ra file, bỏ thẻ bọc untrusted-document.
-2. `python3 _tools/build.py Main.dc.html .` — tự tải ảnh, dựng `index.html`, gắn chế độ góp ý,
+1. Đọc `project/Main.dc.html` của artifact (read_file), bỏ thẻ bọc untrusted-document, lưu thành `_source/Main.dc.html`.
+2. `python3 _tools/build.py _source/Main.dc.html .` — tự tải ảnh, dựng `index.html`, thêm giao diện điện thoại (`_tools/mobile.py`),
    tự host Google Fonts (`fonts/`), nén ảnh, lazy-load. Thu nhỏ trang 80% bằng style `#pf-scale`
-   (kiểm tra vẫn còn trong index.html sau khi build; nếu mất thì chèn lại trước `</head>`).
+   chỉ áp dụng cho màn hình > 760px; dưới 760px dùng style `#pf-mobile` (cả hai do `_tools/mobile.py` chèn).
 3. Kiểm tra bằng Playwright (không có ảnh lỗi), commit, push. Pages cập nhật sau ~1 phút.
 
 ## Góp ý của mentor (ĐÃ GỠ khỏi web ngày 15/12/2026 theo yêu cầu; `_tools/strip.py` gỡ cả ô [QR]. Thông tin dưới đây chỉ để tham khảo nếu muốn bật lại)
