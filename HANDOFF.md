@@ -35,3 +35,8 @@ Website: https://nguyentiendung010804.github.io/portfolio/ — repo này, GitHub
 ## PDF (< 2 MB để nộp)
 `bash _tools/pdf/make_pdf.sh Portfolio_NguyenTienDung_nho.pdf` — chữ vector, phông tĩnh, ảnh JPEG đúng
 độ phân giải hiển thị, chất lượng 60. Nếu > 2 MB thì giảm tham số cuối của shrink.py (0.8 → 0.75) hoặc 60 → 55.
+
+## Bản tương tác (17/12/2026)
+- `index.html` giờ là **code viết tay** (không còn build từ artifact). Sửa thẳng file này. Bản cũ build từ artifact giữ ở `v1.html`.
+- Thứ tự: Hero tím → Pitch TrustLedger (Context, Problem, Gap, Solution, Prototype, Next at IID) → About me → dải ngang "My journey" (desktop: cuộn dọc thành trượt ngang; điện thoại: vuốt ngang) → Liên hệ.
+- Ảnh chụp prototype ở `img/tl/` (chụp từ https://trustledger-app.vercel.app bằng tài khoản demo).
