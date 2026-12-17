@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="img/hero/m.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hTc62bBb5sZYj91MWMj6ST/FlaDmK6fSK9FkUC8WS2g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8g094gCJ/4pZuCx8RsjlFm3+jBI51Z/R9AgVvDNyFag='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#3E1A75">
 <style>@font-face{font-family:'Geist';font-weight:300 700;font-display:swap;src:url(fonts2/geist.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-weight:400 600;font-display:swap;src:url(fonts2/mono.woff2) format('woff2')}@font-face{font-family:'Newsreader';font-weight:300 700;font-display:swap;src:url(fonts2/news.woff2) format('woff2')}@font-face{font-family:'Pinyon Script';font-display:swap;src:url(fonts2/pinyon.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc0.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc1.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc2.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc3.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc4.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc5.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc6.woff2) format('woff2')}@font-face{font-family:'Noto Serif SC';font-weight:400 700;font-display:swap;src:url(fonts2/sc7.woff2) format('woff2')}</style>
@@ -218,14 +218,34 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
  .map a{flex-direction:column;gap:4px}.map i{width:28px;height:28px;font-size:12px}.map span{font-size:11.5px;padding:0;background:none!important}.map a.on span{font-size:13px}.map a.on i{transform:scale(1.15)}
  .map.ondark{background:rgba(23,12,46,.94)}}
 @media (max-width:860px){.st{min-height:auto;padding:130px 0 80px}.nums{gap:28px}.dots{max-width:360px}.stack{height:360px}.seen,.tools,.pipe{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}.pipe:before{display:none}.scatter{height:300px}.chip{font-size:13px;padding:7px 12px}.scatter .lender{padding:14px 16px;font-size:15px}.scatter .q{font-size:56px}.st h2{font-size:clamp(34px,9vw,48px)}.next{display:none}.dots{aspect-ratio:auto;height:220px}.scatter .lender{top:auto;bottom:16px;right:50%;transform:translateX(50%)}.scatter .q{left:50%;top:62%}.scatter:before{display:none}.c2{left:46%;top:40%}.c6{left:52%;top:8%}}
+
+/* v3: glass */
+nav{margin:12px auto 0;left:16px;right:16px;max-width:1240px;border-radius:22px;padding:10px 12px 10px 22px;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 40px -12px rgba(62,26,117,.25),inset 0 1px 0 rgba(255,255,255,.7)}
+nav.on{background:rgba(255,255,255,.55);box-shadow:0 10px 40px -12px rgba(62,26,117,.3),inset 0 1px 0 rgba(255,255,255,.8)}
+nav .zhb{font-family:'Noto Serif SC',serif;font-size:22px;letter-spacing:.06em}
+nav .cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.map{padding:14px 12px;border-radius:28px;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 50px -20px rgba(62,26,117,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.map:before,.map .fill{left:29px;top:32px}
+.map:before{bottom:32px}
+.map span{background:none!important}
+.map .bub{position:absolute;left:6px;right:6px;height:48px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px -8px rgba(62,26,117,.35),inset 0 1px 0 #fff;transition:top .55s cubic-bezier(.3,1.4,.5,1),height .4s;z-index:0;pointer-events:none}
+.map.ondark{background:rgba(30,16,60,.35);border-color:rgba(255,255,255,.18)}
+.map.ondark .bub{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.map a{padding:6px 14px 6px 6px}
+.pipe .logo{background:#fff!important;padding:6px}.pipe .logo img{width:40px;height:40px}
+.stack .s1{z-index:2;top:0;left:0;width:94%;height:62%;transform:rotate(-2deg)}
+.stack .s2{z-index:1}
+.tagk{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.85);color:#170C2E;font-size:12.5px;padding:5px 12px;border-radius:99px;font-weight:500}
+@media (max-width:1100px){.map{left:10px;right:10px;width:auto;top:74px;border-radius:22px;padding:8px 4px}.map .bub{display:none}.map a{padding:2px}}
+@media (max-width:860px){nav{left:10px;right:10px;padding:8px 8px 8px 16px}.st{scroll-snap-align:start}html{scroll-snap-type:y proximity}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}header img{animation:none}}
 </style>
 </head>
 <body>
-<nav id="nav"><b>Dung · 阮进勇</b><div><a href="#context">Pitch</a><a href="#prototype">Prototype</a><a href="#about">About</a><a href="#journey">Journey</a><a class="cta" href="https://trustledger-app.vercel.app/" target="_blank" rel="noopener">Try TrustLedger ↗</a></div></nav>
+<nav id="nav"><b class="zhb">阮进勇</b><div><a href="#context">Start-up idea</a><a href="#prototype">Prototype</a><a href="#about">About</a><a href="#journey">Journey</a><a class="cta" href="https://trustledger-app.vercel.app/" target="_blank" rel="noopener">Try TrustLedger ↗</a></div></nav>
 
 <header>
- <picture><source media="(max-width:760px)" srcset="img/hero/m.webp"><img src="img/hero/d.webp" alt="Watercolor of the Tsinghua gate under a blue sky" fetchpriority="high" decoding="async" width="1920" height="1343"></picture>
+ <picture><source media="(max-width:760px)" srcset="img/hero/m.webp"><img src="img/hero/d.webp" alt="Watercolor of the Tsinghua gate under a blue sky" fetchpriority="high" decoding="async" width="2860" height="2002"></picture>
  <div class="hero wrap">
   <h1>Portfolio</h1>
   <div class="nm">Nguyen Tien Dung<span>阮进勇</span></div>
@@ -244,7 +264,7 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
  <a href="#solution" data-s="solution"><i>4</i><span>Solution</span></a>
  <a href="#prototype" data-s="prototype"><i>5</i><span>Prototype</span></a>
  <a href="#next" data-s="next"><i>6</i><span>Next</span></a>
- <b class="fill" id="mapfill"></b>
+ <b class="fill" id="mapfill"></b><b class="bub" id="bub"></b>
 </aside>
 
 <section class="st" id="context">
@@ -267,33 +287,35 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
  <div class="wrap g2">
   <div>
    <div class="step rv"><em>Step 2</em> Problem</div>
-   <h2 class="rv">Real sales. <span class="hl2">No proof a bank trusts.</span></h2>
+   <h2 class="rv">They earn every day. <span class="hl2">Yet they can't borrow.</span></h2>
+   <p class="lead rv d1">Household businesses have real cash flow, but no way to prove it to a bank.</p>
    <div class="seen">
-    <div class="rv"><b>Kiva</b><span>Households shut out of capital</span></div>
-    <div class="rv d1"><b>MB Bank</b><span>Shop owners still on paper notebooks</span></div>
+    <div class="rv"><b>At Kiva</b><span>As an interpreter, I met poor households and micro-businesses shut out of loans.</span></div>
+    <div class="rv d1"><b>At MB Bank</b><span>Shop owners I interviewed had steady sales, but only in notebooks.</span></div>
    </div>
   </div>
   <div class="stack rv d1">
-   <div class="ph"><img loading="lazy" decoding="async" src="img/w/def1800ba037fbc2cad6ea9d5b42e47c.webp" srcset="img/s/def1800ba037fbc2cad6ea9d5b42e47c.webp 720w, img/w/def1800ba037fbc2cad6ea9d5b42e47c.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="Kiva visit featured in Baothanhhoa.vn"></div>
-   <div class="ph s2"><img loading="lazy" decoding="async" src="img/w/aac633ca1725489ba2961f38b057573a.webp" srcset="img/s/aac633ca1725489ba2961f38b057573a.webp 720w, img/w/aac633ca1725489ba2961f38b057573a.webp 1500w" sizes="(max-width:860px) 90vw, 760px" alt="At MB Innovation Lab"></div>
+   <div class="ph s2"><img loading="lazy" decoding="async" src="img/w/aac633ca1725489ba2961f38b057573a.webp" alt="At MB Innovation Lab"></div>
+   <div class="ph s1"><img loading="lazy" decoding="async" src="img/w/kiva.webp" alt="Kiva visit to borrowers in Thanh Hoa"><span class="tagk">With Kiva · Thanh Hoa</span></div>
   </div>
  </div>
- <div class="next rv">Why hasn't anyone fixed it? ↓</div>
+ <div class="next rv">Why can't they prove it? ↓</div>
 </section>
 
 <section class="st" id="gap">
  <div class="wrap">
   <div class="step rv"><em>Step 3</em> Gap</div>
-  <h2 class="rv">The data exists. <span class="hl2">It's just scattered.</span></h2>
+  <h2 class="rv">Their data is <span class="hl2">scattered everywhere.</span></h2>
+  <p class="lead rv d1">Sales sit in many apps and notebooks, so no bank can see the money going in and out.</p>
   <div class="scatter rv">
    <div class="chip c1">🏦 Bank A</div><div class="chip c2">📱 E-wallet</div><div class="chip c3">🧾 E-invoices</div><div class="chip c4">🛒 Online shop</div><div class="chip c5">📒 Notebook</div><div class="chip c6">💳 POS</div>
    <div class="q">?</div>
    <div class="lender">🏛 Lender</div>
   </div>
   <div class="tools">
-   <div class="rv"><b>Bank loans</b><span>see one bank only</span></div>
-   <div class="rv d1"><b>Applications</b><span>re-upload every month</span></div>
-   <div class="rv d2"><b>MISA · KiotViet</b><span>run the shop, prove nothing</span></div>
+   <div class="rv"><b>Banks</b><span>only see their own account</span></div>
+   <div class="rv d1"><b>Owners</b><span>can't show total cash flow</span></div>
+   <div class="rv d2"><b>Shop apps</b><span>track sales, not credit</span></div>
   </div>
  </div>
  <div class="next rv">Here's the fix ↓</div>
@@ -302,12 +324,12 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
 <section class="st" id="solution" style="background:#F3EEFC">
  <div class="wrap">
   <div class="step rv"><em>Step 4</em> Solution</div>
-  <h2 class="rv"><span class="hl2">TrustLedger:</span> one credit passport, owned by the shop.</h2>
+  <h2 class="rv"><span class="hl2">TrustLedger</span> turns their data into a loan-ready report.</h2>
   <div class="pipe">
-   <div class="rv"><i>⇢</i><b>Collect</b><span>every source</span></div>
-   <div class="rv d1"><i>✓</i><b>Verify</b><span>rate each for trust</span></div>
-   <div class="rv d2"><i>▤</i><b>Record</b><span>auto bookkeeping</span></div>
-   <div class="rv d3 pp"><i>B</i><b>Passport</b><span>share with any bank</span></div>
+   <div class="rv"><i>⇢</i><b>Collect</b><span>bank, e-wallet, invoices</span></div>
+   <div class="rv d1"><i>✓</i><b>Verify</b><span>rate every source for trust</span></div>
+   <div class="rv d2"><i>▤</i><b>Report</b><span>a credit passport banks trust</span></div>
+   <div class="rv d3 pp"><i class="logo"><img src="img/tl/logo.svg" alt="TrustLedger logo" width="40" height="40"></i><b>Get a loan</b><span>share it with any bank</span></div>
   </div>
  </div>
  <div class="next rv">And it already works ↓</div>
@@ -373,7 +395,6 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;mar
    <div class="rv d1"><b>D</b><h4>Down-to-earth</h4><p>My ideas start from something I can see, and I judge them by whether they solve a real problem.</p></div>
    <div class="rv d2"><b>D</b><h4>Determined</h4><p>Once I see a vision clearly, I keep working until it becomes real.</p></div>
   </div>
-  <div class="facts rv"><span>Based in <b>Hanoi, Vietnam</b></span><span>Auditing, NEU <b>High Distinction</b></span><span>EY Vietnam <b>Technology Audit</b></span><span>IELTS <b>7.0</b></span><span>Mandarin <b>Elementary</b></span></div>
  </div>
 </section>
 
@@ -429,6 +450,21 @@ const upd=()=>{const r=pitch.getBoundingClientRect();map.classList.toggle('show'
  const a0=links[0].offsetTop,ak=links[k].offsetTop;fill.style.height=(ak-a0)+'px'};
 addEventListener('scroll',upd,{passive:true});upd();
 document.querySelectorAll('.dots').forEach(d=>io.observe(d));
+// glass bubble follows active step
+const bub=document.getElementById('bub');const moveBub=()=>{const a=map.querySelector('a.on');if(a&&bub){bub.style.top=a.offsetTop+'px';bub.style.height=a.offsetHeight+'px'}};
+addEventListener('scroll',moveBub,{passive:true});setTimeout(moveBub,50);
+// section-by-section scrolling on desktop (mouse wheel / keys)
+const stops=[document.querySelector('header'),...secs,document.getElementById('about')];let lock=false;
+const idx=()=>{let k=0;stops.forEach((x,i)=>{if(x.getBoundingClientRect().top<=innerHeight*.5)k=i});return k};
+const go=el=>{lock=true;scrollTo({top:el.offsetTop,behavior:'smooth'});setTimeout(()=>lock=false,900)};
+const step=(dir,e)=>{if(!matchMedia('(min-width:861px)').matches)return;if(lock){e&&e.preventDefault();return}
+ const k=idx(),cur=stops[k],r=cur.getBoundingClientRect();
+ if(k===stops.length-1&&dir>0)return; if(k===stops.length-1&&dir<0&&r.top<-2)return;
+ if(dir>0&&r.bottom>innerHeight+4)return; if(dir<0&&r.top<-4)return;
+ const t=stops[k+dir];if(!t)return;e&&e.preventDefault();go(t)};
+addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<4)return;step(e.deltaY>0?1:-1,e)},{passive:false});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))step(1,e);else if(['ArrowUp','PageUp'].includes(e.key))step(-1,e)});
+
 // prototype tabs
 const caps=['The landing page: “Tidy books, easier loans.” Free for household businesses, bank-ready PDF in minutes.','The owner sees their grade, score, evidence score and suggested limit, plus ranked tips on how to raise it.','The credit passport: verifiable, bilingual PDF with a document ID, shareable with a bank and revocable any time.','Every data source is rated for trust, so lenders can see what backs each number.','Cash-flow forecast to show repayment capacity.','Owners upload bank statements, e-invoices or snap receipts. Stronger evidence earns a stronger passport.'];
 const imgs=[...document.querySelectorAll('#screens img')],bt=[...document.querySelectorAll('#tabs button')],cap=document.getElementById('cap');let cur=0,timer;
