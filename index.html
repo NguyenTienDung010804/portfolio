@@ -40,26 +40,13 @@
 .aspire .mono,.aspire .tag{margin:0}.aspire .mono{font-weight:700;font-size:clamp(14px,1.25vw,19px);color:#2A0F57;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.8)}.aspire .tag{font-weight:600;font-size:clamp(22px,2vw,32px);color:#2A0F57;text-shadow:0 0 22px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}
 
 /* bridge */
-.exp{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.exp li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px}
-.exp i{font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.15em;color:#fff;background:var(--p2);border-radius:10px;padding:7px 8px}
-.exp b{display:block;font-family:'Newsreader',serif;font-weight:500;font-size:18px;line-height:1.15;color:var(--p)}
-.exp span{font-size:12.5px;color:var(--mut);line-height:1.3;display:block;margin-top:3px}
-#bridge h2{font-size:clamp(36px,4vw,64px)}
-@media (max-width:860px){.exp li{padding:10px}.exp b{font-size:15px}.exp span{font-size:11px}#bridge .bstate{margin-top:26px;border-left:0;padding-left:0}.bstate p{font-size:44px}#bridge h2{font-size:32px}}
-.bend{font-family:'Newsreader',serif;font-size:clamp(22px,2vw,30px);color:var(--p);margin:24px 0 0}
-.bstate{padding-left:clamp(20px,3vw,48px);border-left:1px solid var(--line)}
-.bstate p{margin:0;font-family:'Newsreader',serif;font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.02em;color:var(--p)}
-.bstate b{font-weight:500}
-.bs1 b{background:linear-gradient(90deg,#6A2FB8,#B06BE8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bs2{color:#c0392b!important}
-.bstate .mono{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--p2);margin-bottom:18px}
-.bsplit{height:2px;margin:clamp(18px,3vh,32px) 0;background:repeating-linear-gradient(90deg,#c0392b 0 10px,transparent 10px 18px);opacity:.6;max-width:320px}
-
-.bviz .chip{fill:#F3EEFC;stroke:#D6CCEA}.bviz .k{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#8B6FC9;letter-spacing:2px}.bviz .t{font-family:'Newsreader',serif;font-size:19px;fill:#3A1C6E}
-.bviz .flow{animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-26}}
-.bviz .spin{transform-origin:350px 250px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.bviz .flow,.bviz .spin{animation:none}}
+.bwrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+#bridge h2{font-size:clamp(40px,5.6vw,92px);line-height:1.02;margin:6px 0 26px}
+.angles{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.angles li{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--p2)}
+.bline{font-size:clamp(18px,1.6vw,24px);color:var(--mut);margin:0}
+.bend{font-family:'Newsreader',serif;font-size:clamp(26px,2.8vw,44px);color:var(--p);margin:22px 0 0}
+@media (max-width:860px){#bridge h2{font-size:40px}.angles li{font-size:11px;padding:7px 12px}}
 </style>
 <style>
 :root{--ink:#1D1530;--p:#3E1A75;--p2:#6A2FB8;--bg:#FAF7F2;--mut:#6B6280;--line:rgba(62,26,117,.12)}
@@ -337,25 +324,14 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
 
 <!-- BRIDGE: founder story -->
 <section class="st" id="bridge" aria-label="Why I built TrustLedger">
- <div class="wrap g2">
-  <div>
-   <div class="step rv"><em>Before the pitch</em> Why me</div>
-   <h2 class="rv">I've sat on every side <span class="hl2">of the table.</span></h2>
-   <p class="lead rv d1">In banking, audit and volunteering, I kept meeting the same people: <b class="gapnote">SMEs left behind.</b> I ran into the same gap again and again.</p>
-   <ul class="exp">
-    <li class="rv d1"><i>01</i><div><b>Bank</b><span>MB Bank Innovation Lab</span></div></li>
-    <li class="rv d2"><i>02</i><div><b>Audit &amp; accounting</b><span>EY Vietnam · NEU Auditing</span></div></li>
-    <li class="rv d3"><i>03</i><div><b>Volunteering</b><span>Kiva interpreter</span></div></li>
-   </ul>
-   <p class="bend rv d3">What follows is my answer to <span class="hl2">one of them.</span></p>
-  </div>
-  <div class="bstate rv d1" aria-label="They have cash flow. They can't get a loan.">
-   <p class="bs1"><span class="mono">What I saw</span>They have<br><b>cash flow.</b></p>
-   <div class="bsplit" aria-hidden="true"></div>
-   <p class="bs2">They can't<br><b>get a loan.</b></p>
-  </div>
+ <div class="wrap bwrap">
+  <div class="step rv"><em>Before the pitch</em> Why me</div>
+  <h2 class="rv">I've looked at it <span class="hl2">from every angle.</span></h2>
+  <ul class="angles rv d1"><li>Bank</li><li>Audit</li><li>Accounting</li><li>Volunteering</li></ul>
+  <p class="bline rv d2">Each time, I saw the same gap: <b class="gapnote">SMEs left behind.</b></p>
+  <p class="bend rv d3">Technology can close it.</p>
  </div>
- <div class="next rv">So here's the context ↓</div>
+ <div class="next rv">Here's how ↓</div>
 </section>
 
 <section class="st" id="context">
