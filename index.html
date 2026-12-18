@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="img/hero/m.webp" imagesrcset="img/hero/m780.webp 780w, img/hero/m.webp 1170w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p7DZXPw2USclm45y1FyW+dtX1asSt41CLSoo5PHCWVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eWKz+xQQe/3max47BZpWi8hYIaoSqx66RA2EUHYOFbE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#3E1A75">
 <link rel="icon" type="image/png" sizes="192x192" href="img/logo.png?v=2">
@@ -51,7 +51,7 @@
 </style>
 <style>
 :root{--ink:#1D1530;--p:#3E1A75;--p2:#6A2FB8;--bg:#FAF7F2;--mut:#6B6280;--line:rgba(62,26,117,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}@media(min-width:861px){html{scroll-behavior:smooth}}
 body{margin:0;font-family:'Geist',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
@@ -278,7 +278,7 @@ nav .cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .stack .s2{z-index:1}
 .tagk{position:absolute;left:14px;right:14px;bottom:14px;width:fit-content;line-height:1.35;background:rgba(255,255,255,.85);color:#170C2E;font-size:12.5px;padding:5px 12px;border-radius:99px;font-weight:500}
 @media (max-width:1100px){.map{left:10px;right:10px;width:auto;top:74px;border-radius:22px;padding:8px 4px}.map .bub{display:none}.map a{padding:2px}}
-@media (max-width:860px){nav{left:10px;right:10px;padding:8px 8px 8px 16px}.st{scroll-snap-align:start}html{scroll-snap-type:y proximity}}
+@media (max-width:860px){nav{left:10px;right:10px;padding:8px 8px 8px 16px}}
 
 .gapviz{margin:30px 0 14px;border-radius:28px;padding:26px;background:radial-gradient(120% 140% at 0% 0%,#3B1C74 0%,#170C2E 60%);box-shadow:0 40px 80px -40px rgba(23,12,46,.7),inset 0 1px 0 rgba(255,255,255,.12)}
 .gapviz svg{width:100%;height:auto;display:block}
@@ -296,6 +296,8 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
 @media (max-width:860px){.st{padding-top:170px}.gapviz svg text{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}header img{animation:none}}
 @media(max-width:760px){.btitle{font-size:10.5vw!important}#bridge .wrap{box-sizing:border-box;max-width:100%}}
+@media(max-width:860px){nav,nav.on,.map{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}nav.on{background:rgba(250,247,242,.97)}.map{background:rgba(255,255,255,.92)}html,body{overscroll-behavior-y:auto}}
+.nm{margin-top:.1em!important}.nm span{margin-top:.35em!important}
 </style>
 </head>
 <body>
@@ -530,11 +532,11 @@ const upd=()=>{const r=pitch.getBoundingClientRect();const br=document.getElemen
  links.forEach((a,i)=>{a.classList.toggle('on',i==k);a.classList.toggle('done',i<k)});
  map.classList.toggle('ondark',secs[k].classList.contains('dark'));
  const a0=links[0].offsetTop,ak=links[k].offsetTop;fill.style.height=(ak-a0)+'px'};
-addEventListener('scroll',upd,{passive:true});upd();
+let rq=0;addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;upd();moveBub()})},{passive:true});upd();
 document.querySelectorAll('.dots').forEach(d=>io.observe(d));
 // glass bubble follows active step
 const bub=document.getElementById('bub');const moveBub=()=>{const a=map.querySelector('a.on');if(a&&bub){bub.style.top=a.offsetTop+'px';bub.style.height=a.offsetHeight+'px'}};
-addEventListener('scroll',moveBub,{passive:true});setTimeout(moveBub,50);
+setTimeout(moveBub,50);
 // section-by-section scrolling on desktop (mouse wheel / keys)
 const stops=[document.querySelector('header'),document.getElementById('bridge'),...secs,document.getElementById('about')];let lock=false;
 const idx=()=>{let k=0;stops.forEach((x,i)=>{if(x.getBoundingClientRect().top<=innerHeight*.5)k=i});return k};
