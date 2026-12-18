@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nguyen Tien Dung · Portfolio &amp; TrustLedger</title>
 <meta name="description" content="Nguyen Tien Dung: from auditing trust to designing trust. Portfolio and TrustLedger start-up pitch.">
-<link rel="preload" as="image" href="img/hero/d.webp" media="(min-width:761px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero/m.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/d.webp" imagesrcset="img/hero/d1920.webp 1920w, img/hero/d.webp 2860w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/m.webp" imagesrcset="img/hero/m780.webp 780w, img/hero/m.webp 1170w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p7DZXPw2USclm45y1FyW+dtX1asSt41CLSoo5PHCWVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
@@ -67,7 +67,7 @@ nav b{font-family:'Newsreader',serif;font-weight:500;font-size:20px;color:var(--
 nav div a{margin-left:22px;text-decoration:none;font-size:14px;color:var(--p)}
 nav .cta{background:var(--p);color:#fff;padding:8px 16px;border-radius:99px}
 /* hero */
-header{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#CFE0F7}
+header{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#CFE0F7 url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoYABEAPuFcp02opSOiMAwBEBwJQBOmWebrCTQGC9emgA1FrPHCMKOh8AD+6m8RUh0rr16UmxuEg7bRhzCk7FyxX5G0PQPdJdUngjBUjZzo3PDFn68CB6YgDNzAzyOaLVcWZ/cOugcx3nUFBc1J1PbrbYWvPoAAAAA=) center 92%/cover}@media(max-width:760px){header{background-image:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoMABgAPu1kqU2ppaQiMAgBMB2JbACdACHe+SPLWMpHT86AAP7GgmtmTCCyGY1tamvOx1MzAsMIk3YYpRoMIof1EhTpte2f1v+1ceZxSVrKb/IVaCIIFNK0ymC1dAnmfhjQ8AAA)}}
 header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 92%;transform:scale(1.06);animation:zoom 2.4s ease-out forwards}
 @keyframes zoom{to{transform:scale(1)}}
 header:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(rgba(250,247,242,0),var(--bg))}
@@ -161,7 +161,7 @@ section{padding:120px 0}
 .card p{margin:0;color:#E4DDF2;font-size:15.5px;max-width:560px}
 .card.end{background:var(--p);display:flex;align-items:center;padding:48px;flex-basis:min(70vw,520px)}
 .card.end:after{display:none}
-.card.iid{background:linear-gradient(rgba(28,12,58,.62),rgba(28,12,58,.72)),url(img/iid-bg.jpg) center/cover;position:relative}
+.card.iid{background:linear-gradient(rgba(28,12,58,.62),rgba(28,12,58,.72)),url(img/iid-bg.webp) center/cover;position:relative}
 .card.iid h3,.card.iid p,.card.iid span{text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .prog{height:3px;background:var(--line);border-radius:3px;margin-top:30px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--p2)}
@@ -295,13 +295,14 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
 @media (min-width:1700px){html{zoom:1.18}.gapcard .gapviz svg{max-height:calc(100vh/1.18 - 460px)}.st{min-height:calc(100vh/1.18)}}@media (min-width:2200px){html{zoom:1.4}.gapcard .gapviz svg{max-height:calc(100vh/1.4 - 460px)}.st{min-height:calc(100vh/1.4)}}
 @media (max-width:860px){.st{padding-top:170px}.gapviz svg text{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}header img{animation:none}}
+@media(max-width:760px){.btitle{font-size:10.5vw!important}#bridge .wrap{box-sizing:border-box;max-width:100%}}
 </style>
 </head>
 <body>
-<nav id="nav"><a class="logo" href="#" aria-label="Home"><img src="img/logo.png" alt="TD logo" width="46" height="46"></a><div><a href="#bridge">Proposed solution</a><a href="#prototype">Prototype</a><a href="#about">About</a><a href="#journey">Journey</a><a class="cta" href="https://trustledger-app.vercel.app/" target="_blank" rel="noopener">Try TrustLedger ↗</a></div></nav>
+<nav id="nav"><a class="logo" href="#" aria-label="Home"><img src="img/logo-92.webp" alt="TD logo" width="46" height="46" fetchpriority="low"></a><div><a href="#bridge">Proposed solution</a><a href="#prototype">Prototype</a><a href="#about">About</a><a href="#journey">Journey</a><a class="cta" href="https://trustledger-app.vercel.app/" target="_blank" rel="noopener">Try TrustLedger ↗</a></div></nav>
 
 <header>
- <picture><source media="(max-width:760px)" srcset="img/hero/m.webp"><img src="img/hero/d.webp" alt="Watercolor of the Tsinghua gate under a blue sky" fetchpriority="high" decoding="async" width="2860" height="2002"></picture>
+ <picture><source media="(max-width:760px)" srcset="img/hero/m780.webp 780w, img/hero/m.webp 1170w" sizes="100vw"><img src="img/hero/d.webp" srcset="img/hero/d1920.webp 1920w, img/hero/d.webp 2860w" sizes="100vw" alt="Watercolor of the Tsinghua gate under a blue sky" fetchpriority="high" decoding="async" width="2860" height="2002"></picture>
  <div class="hero wrap">
   <h1>Portfolio</h1>
   <div class="nm">Nguyen Tien Dung<span>阮进勇</span></div>
@@ -429,7 +430,7 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
    <div class="browser">
     <div class="bar"><i></i><i></i><i></i><span>trustledger-app.vercel.app</span></div>
     <div class="screens" id="screens">
-     <img class="on" src="img/s/tl-home.webp" srcset="img/s/tl-home.webp 1000w, img/tl/home.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="TrustLedger landing page">
+     <img class="on" loading="lazy" decoding="async" src="img/s/tl-home.webp" srcset="img/s/tl-home.webp 1000w, img/tl/home.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="TrustLedger landing page">
      <img loading="lazy" decoding="async" src="img/s/tl-overview.webp" srcset="img/s/tl-overview.webp 1000w, img/tl/overview.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Owner overview with credit score">
      <img loading="lazy" decoding="async" src="img/s/tl-passport.webp" srcset="img/s/tl-passport.webp 1000w, img/tl/passport.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Credit passport page">
      <img loading="lazy" decoding="async" src="img/s/tl-trust.webp" srcset="img/s/tl-trust.webp 1000w, img/tl/trust.webp 1920w" sizes="(max-width:860px) 92vw, 1000px" alt="Data trust page">
