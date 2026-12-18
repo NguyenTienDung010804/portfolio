@@ -45,7 +45,7 @@
 .bwrap{text-align:center;display:flex;flex-direction:column;align-items:center}
 .bnum{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.4em;color:var(--p2);padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff}
 .btitle{font-size:clamp(52px,9vw,150px)!important;line-height:1!important;letter-spacing:-.03em;margin:28px 0 22px!important;white-space:nowrap}
-.bsub{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.5em;text-transform:uppercase;color:var(--mut)}
+.bsub{display:flex;align-items:center;gap:18px;margin:0;font-family:'Newsreader',serif;font-style:italic;font-size:clamp(20px,2vw,30px);color:#5B4A7E;letter-spacing:.01em}.bsub i{color:var(--p2)}.bsub span{white-space:nowrap}.bsub:before,.bsub:after{content:"";flex:none;width:clamp(20px,4vw,64px);height:1px;background:linear-gradient(90deg,transparent,#B89BF0)}.bsub:after{transform:scaleX(-1)}
 #bridge .next{font-size:26px}
 @media (max-width:860px){#bridge{min-height:100svh}.btitle{font-size:14vw!important}}
 </style>
@@ -328,7 +328,7 @@ nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;heig
  <div class="wrap bwrap">
   <span class="bnum rv">01</span>
   <h2 class="btitle rv d1">Start-up <span class="hl2">Idea</span></h2>
-  <span class="bsub rv d2">TrustLedger</span>
+  <p class="bsub rv d2"><span>Born from the <i>gaps</i> I've seen.</span></p>
  </div>
  <div class="next rv">↓</div>
 </section>
