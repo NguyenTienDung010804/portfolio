@@ -1,7 +1,8 @@
 // Backend for the portfolio comment mode. Stores comments in the first sheet of the spreadsheet below.
 // Deploy > Web app: Execute as "Me", Who has access "Anyone".
 // Each comment gets a secret token returned only to the browser that wrote it; edit/delete need that token.
-var SHEET_ID = '12wkrh63qby5h6i3ttDllZedD7znepNHLPSP28VYains';
+// The sheet id is NOT kept in the repo. Set it once in Apps Script: Project Settings > Script properties > SHEET_ID.
+var SHEET_ID = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
 var HEAD = ['id', 'thời gian', 'người góp ý', 'góp ý', 'vị trí', 'anchor (đừng sửa)', 'trạng thái (gõ: xong)', 'mã sửa (đừng sửa)'];
 
 function sheet_() {
