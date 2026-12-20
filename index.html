@@ -567,6 +567,6 @@ addEventListener('scroll',move,{passive:true});tr.addEventListener('scroll',move
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
-<script>if(!sessionStorage.pfv){sessionStorage.pfv=1;fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:location.pathname,ref:document.referrer})}).catch(()=>{})}</script>
+<script>if(!sessionStorage.pfv){sessionStorage.pfv=1;fetch("https://portfolio-visit-orcin.vercel.app/api/visit").then(r=>r.status==200&&r.json()).then(j=>{if(!j)return;var d=j.data;d["Trang"]=location.href;d["Đến từ"]=document.referrer||"(mở trực tiếp)";d["Thiết bị"]=navigator.userAgent;return fetch(j.url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}).catch(()=>{})}</script>
 </body>
 </html>
