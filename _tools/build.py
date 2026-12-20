@@ -31,7 +31,7 @@ import hashlib
 _cj = os.path.join(out, 'comments.js')  # comment mode was removed; strip.py drops the tag anyway
 ver = hashlib.md5(open(_cj, 'rb').read()).hexdigest()[:8] if os.path.exists(_cj) else '0'
 open(os.path.join(out, 'index.html'), 'w').write(
-    f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n{title}\n{fix(helmet)}\n<style id="pf-scale">body > :not([id^="pfc-"]):not(.pfc-pop){{zoom:.8}}</style>\n</head>\n<body>\n{fix(body)}\n<script>window.PFC_API="https://script.google.com/macros/s/AKfycbyQ06l4YIH_-Jl6RyuPqZngkhguKNeQVLRCsvALCMFCiFzRrBTey3BtrYDBbGGF1bge_Q/exec"</script>\n<script src="comments.js?v={ver}" defer></script>\n</body>\n</html>\n')
+    f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n{title}\n{fix(helmet)}\n<style id="pf-scale">body > :not([id^="pfc-"]):not(.pfc-pop){{zoom:.8}}</style>\n</head>\n<body>\n{fix(body)}\n<script>window.PFC_API="https://script.google.com/macros/s/AKfycbyQ06l4YIH_-Jl6RyuPqZngkhguKNeQVLRCsvALCMFCiFzRrBTey3BtrYDBbGGF1bge_Q/exec"</script>\n<script src="comments.js?v={ver}" defer></script>\n<script>if(!sessionStorage.pfv){{sessionStorage.pfv=1;fetch("/api/visit",{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{path:location.pathname,ref:document.referrer}})}}).catch(()=>{{}})}}</script>\n</body>\n</html>\n')
 print(len(names), 'images')
 
 # China-friendly post-processing: self-host Google Fonts, shrink images, lazy-load images after the first two.

@@ -567,5 +567,6 @@ addEventListener('scroll',move,{passive:true});tr.addEventListener('scroll',move
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
+<script>if(!sessionStorage.pfv){sessionStorage.pfv=1;fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:location.pathname,ref:document.referrer})}).catch(()=>{})}</script>
 </body>
 </html>
