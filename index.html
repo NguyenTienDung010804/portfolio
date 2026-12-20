@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="img/hero/m.webp" imagesrcset="img/hero/m780.webp 780w, img/hero/m.webp 1170w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eWKz+xQQe/3max47BZpWi8hYIaoSqx66RA2EUHYOFbE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eWKz+xQQe/3max47BZpWi8hYIaoSqx66RA2EUHYOFbE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portfolio-visit-orcin.vercel.app https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#3E1A75">
 <link rel="icon" type="image/png" sizes="192x192" href="img/logo.png?v=2">
@@ -567,6 +567,6 @@ addEventListener('scroll',move,{passive:true});tr.addEventListener('scroll',move
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
-<script>if(!sessionStorage.pfv){sessionStorage.pfv=1;fetch("https://portfolio-visit-orcin.vercel.app/api/visit").then(r=>r.status==200&&r.json()).then(j=>{if(!j)return;var d=j.data;d["Trang"]=location.href;d["Đến từ"]=document.referrer||"(mở trực tiếp)";d["Thiết bị"]=navigator.userAgent;return fetch(j.url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}).catch(()=>{})}</script>
+<script src="visit.js" defer></script>
 </body>
 </html>
