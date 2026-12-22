@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="img/hero/m.webp" imagesrcset="img/hero/m780.webp 780w, img/hero/m.webp 1170w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eWKz+xQQe/3max47BZpWi8hYIaoSqx66RA2EUHYOFbE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portfolio-visit-orcin.vercel.app https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kn4XSLlAKilMMdphXM/xQIGEwI0QP8Gw+OwlbNuRYdI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portfolio-visit-orcin.vercel.app https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#3E1A75">
 <link rel="icon" type="image/png" sizes="192x192" href="img/logo.png?v=2">
@@ -48,6 +48,10 @@
 .bsub{display:flex;align-items:center;gap:18px;margin:0;font-family:'Newsreader',serif;font-style:italic;font-size:clamp(20px,2vw,30px);color:#5B4A7E;letter-spacing:.01em}.bsub i{color:var(--p2)}.bsub span{white-space:nowrap}.bsub:before,.bsub:after{content:"";flex:none;width:clamp(20px,4vw,64px);height:1px;background:linear-gradient(90deg,transparent,#B89BF0)}.bsub:after{transform:scaleX(-1)}
 #bridge .next{font-size:26px}
 @media (max-width:860px){#bridge{min-height:100svh}.btitle{font-size:11.5vw!important}}
+
+.fit{width:100%}
+@media(min-width:861px){#prototype{padding-top:96px;padding-bottom:36px}#prototype h2{font-size:clamp(32px,3.1vw,52px);margin-top:12px}#prototype .lead{margin-top:10px}#prototype .tabs{margin-top:16px}
+#prototype .wrap>div[style*=relative]{max-width:max(520px,calc((var(--vh,100vh) - 470px)*1.62));margin-top:16px}#prototype .cap{margin-top:12px;min-height:1.4em}}
 </style>
 <style>
 :root{--ink:#1D1530;--p:#3E1A75;--p2:#6A2FB8;--bg:#FAF7F2;--mut:#6B6280;--line:rgba(62,26,117,.12)}
@@ -292,7 +296,8 @@ nav .cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 nav .logo{display:flex;align-items:center;gap:10px}nav .logo img{width:38px;height:38px;filter:drop-shadow(0 4px 10px rgba(106,47,184,.35))}
 @media (max-width:860px){.gapviz{padding:12px;border-radius:20px}.nums small{font-size:15px}}
 #context h2{font-size:clamp(34px,4.2vw,60px)}
-@media (min-width:1700px){html{zoom:1.18}.gapcard .gapviz svg{max-height:calc(100vh/1.18 - 460px)}.st{min-height:calc(100vh/1.18)}}@media (min-width:2200px){html{zoom:1.4}.gapcard .gapviz svg{max-height:calc(100vh/1.4 - 460px)}.st{min-height:calc(100vh/1.4)}}
+@media (min-width:1700px){html{zoom:1.18}.gapcard .gapviz svg{max-height:calc(100vh/1.18 - 460px)}.st{min-height:calc(100vh/1.18)}header,.hz .pin{height:calc(100vh/1.18);min-height:0}}@media (min-width:2200px){html{zoom:1.4}.gapcard .gapviz svg{max-height:calc(100vh/1.4 - 460px)}.st{min-height:calc(100vh/1.4)}header,.hz .pin{height:calc(100vh/1.4);min-height:0}}
+@media (min-width:861px) and (max-height:820px){.st{padding-top:84px;padding-bottom:56px}}
 @media (max-width:860px){.st{padding-top:170px}.gapviz svg text{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}header img{animation:none}}
 @media(max-width:760px){.btitle{font-size:10.5vw!important}#bridge .wrap{box-sizing:border-box;max-width:100%}}
@@ -538,17 +543,33 @@ document.querySelectorAll('.dots').forEach(d=>io.observe(d));
 // glass bubble follows active step
 const bub=document.getElementById('bub');const moveBub=()=>{const a=map.querySelector('a.on');if(a&&bub){bub.style.top=a.offsetTop+'px';bub.style.height=a.offsetHeight+'px'}};
 setTimeout(moveBub,50);
-// section-by-section scrolling on desktop (mouse wheel / keys)
-const stops=[document.querySelector('header'),document.getElementById('bridge'),...secs,document.getElementById('about')];let lock=false;
-const idx=()=>{let k=0;stops.forEach((x,i)=>{if(x.getBoundingClientRect().top<=innerHeight*.5)k=i});return k};
-const go=el=>{lock=true;scrollTo({top:el.offsetTop,behavior:'smooth'});setTimeout(()=>lock=false,900)};
-const step=(dir,e)=>{if(!matchMedia('(min-width:861px)').matches)return;if(lock){e&&e.preventDefault();return}
- const k=idx(),cur=stops[k],r=cur.getBoundingClientRect();
- if(k===stops.length-1&&dir>0)return; if(k===stops.length-1&&dir<0&&r.top<-2)return;
- if(dir>0&&r.bottom>innerHeight+4)return; if(dir<0&&r.top<-4)return;
- const t=stops[k+dir];if(!t)return;e&&e.preventDefault();go(t)};
-addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<4)return;step(e.deltaY>0?1:-1,e)},{passive:false});
-addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))step(1,e);else if(['ArrowUp','PageUp'].includes(e.key))step(-1,e)});
+// desktop: every section fits exactly one screen, on any screen size
+const fitAll=()=>{document.documentElement.style.setProperty('--vh',innerHeight/(parseFloat(getComputedStyle(document.documentElement).zoom)||1)+'px');const on=matchMedia('(min-width:861px)').matches;document.querySelectorAll('.st').forEach(sec=>{let f=sec.querySelector(':scope>.fit');
+ if(!f){f=document.createElement('div');f.className='fit';while(sec.firstChild)f.appendChild(sec.firstChild);sec.appendChild(f)}
+ f.style.zoom='';if(!on)return;const cs=getComputedStyle(sec),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),H=sec.getBoundingClientRect().height,vh=innerHeight;
+ if(H<=vh+1)return;let z=1;for(let i=0;i<7&&sec.getBoundingClientRect().height>vh+1;i++){const need=f.getBoundingClientRect().height/z,room=vh-pad;z=Math.max(.5,Math.min(z*.99,room/(need*z)*z));f.style.zoom=z.toFixed(3)}})};
+fitAll();addEventListener('load',fitAll);addEventListener('resize',fitAll);document.fonts&&document.fonts.ready.then(fitAll);
+// section-by-section scrolling on desktop: one gesture = one full, exact frame
+(()=>{const dm=matchMedia('(min-width:861px)'),root=document.documentElement;
+const stops=[document.querySelector('header'),document.getElementById('bridge'),...secs,document.getElementById('about'),document.getElementById('journey')];
+let P=[],anim=0,busy=false,lastT=0,lastA=0,armed=true;
+const build=()=>{P=[];const H=innerHeight;stops.forEach((el,i)=>{const t=Math.round(el.getBoundingClientRect().top+scrollY),h=el.getBoundingClientRect().height;P.push(t);if(i===stops.length-1)return;for(let y=t+H;y<t+h-H*1.3;y+=H)P.push(y);if(h-H>H*.3)P.push(Math.round(t+h-H))});P=[...new Set(P)].sort((x,y)=>x-y)};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const go=y=>{cancelAnimationFrame(anim);busy=true;armed=false;root.style.scrollBehavior='auto';const y0=scrollY,d=y-y0,T=Math.min(900,Math.max(560,Math.abs(d)*.6)),t0=performance.now();
+ const f=n=>{const k=Math.min(1,(n-t0)/T);scrollTo(0,Math.round(y0+d*ease(k)));if(k<1)anim=requestAnimationFrame(f);else{scrollTo(0,y);busy=false;root.style.scrollBehavior=''}};anim=requestAnimationFrame(f)};
+const near=()=>{let k=0;P.forEach((y,i)=>{if(Math.abs(y-scrollY)<Math.abs(P[k]-scrollY))k=i});return k};
+const step=(dir,e)=>{if(!dm.matches)return false;build();const last=P[P.length-1],y=scrollY;
+ if(y>last+2){if(dir>0)return false;if(y>last+innerHeight*.98)return false}// free zone below the snapped part
+ e&&e.preventDefault();if(busy||!armed)return true;
+ let k=near();if(dir>0&&P[k]<y-2)k++;else if(dir<0&&P[k]>y+2)k--;else k+=dir;
+ if(k<0)k=0;if(k>=P.length){return true}go(P[k]);return true};
+addEventListener('wheel',e=>{if(e.ctrlKey)return;const n=performance.now(),a=Math.abs(e.deltaY);if(a<1)return;
+ // a new gesture: a pause in the wheel stream, or a fresh push after momentum has faded
+ if(!busy&&(n-lastT>180||(a>lastA*1.8&&a>24)))armed=true;lastT=n;lastA=a;step(e.deltaY>0?1:-1,e)},{passive:false});
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const tg=e.target.closest&&e.target.closest('input,textarea,select,[contenteditable],button,a,[role=tab]');if(tg&&(e.key===' '||tg.matches('input,textarea,select,[contenteditable]')))return;
+ const k=e.key,d=k===' '?(e.shiftKey?-1:1):['ArrowDown','PageDown'].includes(k)?1:['ArrowUp','PageUp'].includes(k)?-1:0;if(d){armed=true;step(d,e)}});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!dm.matches||busy)return;build();const last=P[P.length-1];if(scrollY<=last+2){const k=near();if(Math.abs(P[k]-scrollY)>1)scrollTo({top:P[k],behavior:'instant'})}},150)});
+})();
 
 // prototype tabs
 const caps=['The landing page: “Tidy books, easier loans.” Free for household businesses, bank-ready PDF in minutes.','The owner sees their grade, score, evidence score and suggested limit, plus ranked tips on how to raise it.','The credit passport: verifiable, bilingual PDF with a document ID, shareable with a bank and revocable any time.','Every data source is rated for trust, so lenders can see what backs each number.','Cash-flow forecast to show repayment capacity.','Owners upload bank statements, e-invoices or snap receipts. Stronger evidence earns a stronger passport.'];
