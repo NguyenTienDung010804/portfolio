@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="img/hero/m.webp" imagesrcset="img/hero/m780.webp 780w, img/hero/m.webp 1170w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Eo4HpEITi6/QSBy/LE2gdGVoHJcRMLRCLpOoFnmQRTg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portfolio-visit-orcin.vercel.app https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H5cjnnSdMMxecnmW7w0h5OXHXGFfSGEScKjlnXoVjZU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portfolio-visit-orcin.vercel.app https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://nguyentiendung010804.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nguyentiendung010804.github.io/portfolio/">
@@ -60,7 +60,7 @@
 
 .fit{width:100%}
 @media(min-width:861px){#prototype{padding-top:96px;padding-bottom:36px}#prototype h2{font-size:clamp(32px,3.1vw,52px);margin-top:12px}#prototype .lead{margin-top:10px}#prototype .tabs{margin-top:16px}
-#prototype .wrap>div[style*=relative]{max-width:max(520px,calc((var(--vh,100vh) - 470px)*1.62));margin-top:16px}#prototype .cap{margin-top:12px;min-height:1.4em}}
+#prototype .wrap>div[style*=relative]{max-width:max(520px,calc((var(--vh,100vh) - 470px)*1.62));margin-top:16px}#prototype .cap{margin-top:12px;min-height:1.4em;max-width:72%}#prototype .phone{width:22%;right:-3%;bottom:-8%;border-width:7px;border-radius:30px}}
 </style>
 <style>
 :root{--ink:#1D1530;--p:#3E1A75;--p2:#6A2FB8;--bg:#FAF7F2;--mut:#6B6280;--line:rgba(62,26,117,.12)}
@@ -669,7 +669,7 @@ document.querySelectorAll('.dots').forEach(d=>io.observe(d));
 const bub=document.getElementById('bub');const moveBub=()=>{const a=map.querySelector('a.on');if(a&&bub){bub.style.top=a.offsetTop+'px';bub.style.height=a.offsetHeight+'px'}};
 setTimeout(moveBub,50);
 // desktop: every section fits exactly one screen, on any screen size
-const fitAll=()=>{document.documentElement.style.setProperty('--vh',innerHeight/(parseFloat(getComputedStyle(document.documentElement).zoom)||1)+'px');const on=matchMedia('(min-width:861px)').matches;document.querySelectorAll('.st').forEach(sec=>{let f=sec.querySelector(':scope>.fit');
+const fitAll=()=>{document.documentElement.style.setProperty('--vh',innerHeight/(parseFloat(getComputedStyle(document.documentElement).zoom)||1)+'px');const on=matchMedia('(min-width:861px)').matches;document.querySelectorAll('.st,#about').forEach(sec=>{let f=sec.querySelector(':scope>.fit');
  if(!f){f=document.createElement('div');f.className='fit';while(sec.firstChild)f.appendChild(sec.firstChild);sec.appendChild(f)}
  f.style.zoom='';if(!on)return;const cs=getComputedStyle(sec),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),H=sec.getBoundingClientRect().height,vh=innerHeight;
  if(H<=vh+1)return;let z=1;for(let i=0;i<7&&sec.getBoundingClientRect().height>vh+1;i++){const need=f.getBoundingClientRect().height/z,room=vh-pad;z=Math.max(.5,Math.min(z*.99,room/(need*z)*z));f.style.zoom=z.toFixed(3)}})};
