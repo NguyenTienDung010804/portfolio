@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="img/hero/m.webp" imagesrcset="img/hero/m780.webp 780w, img/hero/m.webp 1170w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts2/pinyon.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts2/news.woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H5cjnnSdMMxecnmW7w0h5OXHXGFfSGEScKjlnXoVjZU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portfolio-visit-orcin.vercel.app https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LbWKcEvebJ6BlhXXERpyGWrxtCQJAvg82WC6+cEPFtA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portfolio-visit-orcin.vercel.app https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://nguyentiendung010804.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nguyentiendung010804.github.io/portfolio/">
@@ -685,9 +685,10 @@ const go=y=>{cancelAnimationFrame(anim);busy=true;armed=false;root.style.scrollB
 const near=()=>{let k=0;P.forEach((y,i)=>{if(Math.abs(y-scrollY)<Math.abs(P[k]-scrollY))k=i});return k};
 const step=(dir,e)=>{if(!dm.matches)return false;build();const last=P[P.length-1],y=scrollY;
  if(y>last+2){if(dir>0)return false;if(y>last+innerHeight*.98)return false}// free zone below the snapped part
+ if(dir>0&&y>=last-2&&!busy)return false;// at the last stop: hand over to native scroll (horizontal journey)
  e&&e.preventDefault();if(busy||!armed)return true;
  let k=near();if(dir>0&&P[k]<y-2)k++;else if(dir<0&&P[k]>y+2)k--;else k+=dir;
- if(k<0)k=0;if(k>=P.length){return true}go(P[k]);return true};
+ if(k<0)k=0;if(k>=P.length)return true;go(P[k]);return true};
 addEventListener('wheel',e=>{if(e.ctrlKey)return;const n=performance.now(),a=Math.abs(e.deltaY);if(a<1)return;
  // a new gesture: a pause in the wheel stream, or a fresh push after momentum has faded
  if(!busy&&(n-lastT>180||(a>lastA*1.8&&a>24)))armed=true;lastT=n;lastA=a;step(e.deltaY>0?1:-1,e)},{passive:false});
